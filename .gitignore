@@ -1,0 +1,7 @@
+_shared/secrets.local.yaml
+topics/*/sources/*
+!topics/*/sources/.gitkeep
+topics/*/inbox/*
+!topics/*/inbox/.gitkeep
+~$*.xlsx
+__pycache__/

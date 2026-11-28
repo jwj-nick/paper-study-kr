@@ -63,6 +63,7 @@ level            : 작업 폴더의 config 한 줄 (basic | advanced)
 | condition | 염도 2.5%, 15일차 | 처리·조건 |
 | measure | pH, 젖산균 수 | 측정 항목 (용어집으로 표준화) |
 | value | 4.2 | 숫자 |
+| sd | 0.05 | 표준편차 (있을 때) |
 | unit | log CFU/g | 단위 표준화 |
 | method | 평판도말법 | 분석법 |
 | source_file | kim2021.pdf | 실험이면 실험노트 파일 |
@@ -70,13 +71,17 @@ level            : 작업 폴더의 config 한 줄 (basic | advanced)
 | quote | "pH decreased to 4.2 ..." | 원문 인용. 검증의 핵심 |
 | confidence | 상 / 중 / 하 | 추출 확신도 |
 | status | 미검수 / 확인 / 수정됨 | |
+| note | 범위 4.1~4.3 | 범위, 단위 변환식 |
+
+엑셀의 `추출값`·`실험` 시트에는 위 16개 필드 뒤에 `check` 열(인용 대조 결과, 자동)이 붙는다.
+필드 정의는 `_shared/scripts/build_templates.py`가 원본이고, 여기서 `schema.xlsx`와 `template.xlsx`를 생성한다.
 
 분야 모듈(발효, 미생물 안전, 화학분석, 기능성, 가공·저장, 관능)은 처음부터 강제하지 않는다. **프리셋**으로 두고, 인터뷰에서 필요한 것만 켠다. 프리셋은 `measure` 용어집과 권장 `condition` 항목만 추가한다.
 
 ## 5. 검증: 원문 인용 대조
 
 추출과 검증을 분리한다는 원칙은 사람에게 맡기지 않고 구조로 강제한다.
-1. **자동 대조:** 각 행의 `quote`가 `source_file`의 `page`에 실제로 있는지, `value`가 `quote` 안에 있는지 확인한다. 실패하면 행을 빨간색으로 표시한다.
+1. **자동 대조** (`_shared/scripts/quote_check.py`): 각 행의 `quote`가 `source_file`의 `page`에 실제로 있는지(없으면 다른 쪽에 있는지), `quote` 속 숫자가 모두 원문에 있는지, `value`가 `quote` 안에 있는지 확인한다. 실패하면 행을 빨간색으로 표시한다. 회귀 테스트: `_shared/scripts/tests/`.
 2. **표본 재검증:** 추출에 관여하지 않은 별도 에이전트(서브에이전트)가 무작위 10%를 원문만 보고 다시 추출해서 비교한다.
 3. **사람 검수:** 빨간 행과 confidence가 '하'인 행만 본다. 검수 부담은 전체 행의 일부로 줄어든다.
 

@@ -36,7 +36,18 @@ CLAUDE.md 원칙: 확인되지 않은 API 사양은 구현 전에 공식 문서�
 | arXiv (Pro판) | ❌ | 문서 호스트 접속 불가 | 쿼리 문법, 호출 간격, PDF 이용 조건 |
 | ScienceON / KCI | ❌ | 문서 호스트 접속 불가 | 신청 절차, 토큰, 응답 형식, DOI 포함 여부 |
 
-## 3. 다음 검증에 필요한 네트워크 허용 호스트
+## 3. OKF (Open Knowledge Format) ⚠️
+
+출처(직접 읽음): cloud.google.com/blog/products/data-analytics/how-the-open-knowledge-format-can-improve-data-sharing (2026-06-12, v0.1 발표),
+github.com/GoogleCloudPlatform/knowledge-catalog/tree/main/okf (동결본, 이전 안내),
+github.com/GoogleCloudPlatform/open-knowledge-format (deprecated, 이전 안내),
+github.com/open-knowledge-format/open-knowledge-format SPEC.md (v0.3, 앞부분 원문·뒷부분 요약으로 확인)
+
+- 확인: 필수 키 `type`, 선택 키 `title`·`description`·`resource`·`tags`, `sources[]`·각주 출처, `generated`·`verified`, `status`·`stale_after`, 예약 파일 `index.md`·`log.md`, 표준 md 링크만 인정, 확장 키 `x-<producer>-<name>`, type 값은 중앙 등록 없음
+- 주의: Google 블로그(v0.1)와 v0.3 사이에 하위 호환이 깨진 변경 있음. 1.0 전에는 minor 버전에서도 깨질 수 있음(SPEC §12)
+- 미확인: open-knowledge-format 조직의 소유 주체(Google 저장소가 후속으로 안내함), 검증 도구 `validate.py` 내용, 제3자 평가 글(dev.to 등 접속 불가)
+
+## 4. 다음 검증에 필요한 네트워크 허용 호스트
 
 문서: `docs.openalex.org`, `unpaywall.org`, `www.ncbi.nlm.nih.gov`, `www.crossref.org`, `info.arxiv.org`, `scienceon.kisti.re.kr`, `www.kci.go.kr`
 API 실호출 테스트: `api.openalex.org`, `api.crossref.org`, `api.unpaywall.org`, `eutils.ncbi.nlm.nih.gov`, `export.arxiv.org`
