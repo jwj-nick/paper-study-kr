@@ -5,3 +5,4 @@ topics/*/inbox/*
 !topics/*/inbox/.gitkeep
 ~$*.xlsx
 __pycache__/
+dist/

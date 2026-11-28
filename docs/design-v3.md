@@ -124,10 +124,19 @@ extract → 사람이 엑셀에서 수정 → check가 차이를 수집 → less
 
 | 단계 | 내용 | 완료 기준 |
 |---|---|---|
-| 0 | 사양 검증 | `verified-specs.md` (API는 일부 재검증 필요) |
-| 1 | 설계 문서 | 이 문서 + `design-pro.md` |
-| 2 | 코어: `_shared/CLAUDE.md`, 코어 스키마, 주제 엑셀 템플릿, 인용 대조 스크립트 | 빈 템플릿으로 엑셀 생성 확인 |
-| 3 | 플러그인: 스킬 3종 + 명령 5개, `plugin.json`, `marketplace.json` | `claude plugin validate` 통과 |
+| 0 | 사양 검증 | `verified-specs.md` (API는 일부 재검증 필요) ✅ |
+| 1 | 설계 문서 | 이 문서 + `design-pro.md` ✅ |
+| 2 | 코어: `_shared/CLAUDE.md`, 코어 스키마, 주제 엑셀 템플릿, 인용 대조 스크립트 | 빈 템플릿으로 엑셀 생성 확인 ✅ |
+| 3a | 플러그인: 스킬 8개(명령 5 + 방법 3), `plugin.json`, `marketplace.json`, 동기화 스크립트, 빌드 도구 | `claude plugin validate` 통과 ✅ |
+| 3b | collect 자동 수집: OpenAlex·Crossref·PubMed·Unpaywall | API 공식 문서 재검증 후 |
 | 4 | food 팩 + t01 김치 파일럿 (논문 10편) | 시간 절감과 오류율 측정 보고서 |
 | 5 | 심화판 (식품) | 파일럿 결과 반영 |
 | 6 | Pro판 | `design-pro.md` 기준 업그레이드 |
+
+## 11. 파일럿에서 확인할 위험 (Cowork 미확인 사양)
+| 위험 | 대비 |
+|---|---|
+| Cowork에서 번들 Python 실행 여부 | 스킬마다 "Python을 못 쓰면 직접 수행" 절차를 둠 |
+| 스킬 폴더의 `assets/` 접근 (setup의 작업 폴더 복사) | 안 되면 zip에 작업 폴더 템플릿을 따로 넣어 사용자가 풀도록 안내 |
+| 서브에이전트 사용 여부 (check의 독립 재추출) | 안 되면 "값을 보기 전에 먼저 다시 추출" 절차로 대체 |
+| 열린 엑셀 파일 저장 충돌 | 저장 전 "엑셀을 닫아 주세요" 안내 |

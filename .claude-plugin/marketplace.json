@@ -1,0 +1,14 @@
+{
+  "name": "paper-study-kr",
+  "owner": { "name": "paper-study-kr" },
+  "description": "식품 연구자용 문헌·실험 연구 시스템",
+  "plugins": [
+    {
+      "name": "paper-study",
+      "source": "./plugin/paper-study",
+      "description": "엑셀 하나로 논문 수집, 값 추출, 원문 대조 검증, 요약",
+      "version": "0.1.0",
+      "category": "research"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# 작업 폴더 설정. 비밀값(API 키, 이메일)은 secrets.local.yaml에 둔다.
+level: basic          # basic | advanced
+pack: food            # food (tech-ai는 Pro판)
+schema_version: v0.1
+active_topics: []     # 최대 3개. 예: [t01-kimchi]
