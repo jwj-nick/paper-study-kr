@@ -1,0 +1,248 @@
+﻿paper,record_id,verdict,error_fields,correct,comment
+PMC12213297,t01-0001,정확,,,p.2 본문 salinity 0.80 ± 0.05 % 일치
+PMC12213297,t01-0002,정확,,,Table 3 p.5 값 6.12 ± 0.02 및 시료·조건 일치
+PMC12213297,t01-0003,정확,,,Table 3 p.5 값 6.14 ± 0.02 및 시료·조건 일치
+PMC12213297,t01-0004,정확,,,Table 3 p.5 값 6.14 ± 0.02 및 시료·조건 일치
+PMC12213297,t01-0005,정확,,,Table 3 p.5 값 6.15 ± 0.03 및 시료·조건 일치
+PMC12213297,t01-0006,정확,,,Table 3 p.5 값 6.10 ± 0.02 및 시료·조건 일치
+PMC12213297,t01-0007,정확,,,Table 3 p.5 값 6.12 ± 0.02 및 시료·조건 일치
+PMC12213297,t01-0008,정확,,,Table 3 p.5 값 6.18 ± 0.05 및 시료·조건 일치
+PMC12213297,t01-0009,정확,,,Table 3 p.5 값 6.13 ± 0.01 및 시료·조건 일치
+PMC12213297,t01-0010,정확,,,Table 3 p.5 값 6.09 ± 0.06 및 시료·조건 일치
+PMC12213297,t01-0011,정확,,,Table 3 p.5 값 6.05 ± 0.10 및 시료·조건 일치
+PMC12213297,t01-0012,정확,,,Table 3 p.5 값 6.12 ± 0.02 및 시료·조건 일치
+PMC12213297,t01-0013,정확,,,Table 3 p.5 값 6.15 ± 0.01 및 시료·조건 일치
+PMC12213297,t01-0014,정확,,,Table 3 p.5 값 6.09 ± 0.02 및 시료·조건 일치
+PMC12213297,t01-0015,정확,,,Table 3 p.5 값 6.10 ± 0.04 및 시료·조건 일치
+PMC12213297,t01-0016,정확,,,Table 3 p.5 값 6.10 ± 0.09 및 시료·조건 일치
+PMC12213297,t01-0017,정확,,,Table 3 p.5 값 6.12 ± 0.02 및 시료·조건 일치
+PMC12213297,t01-0018,정확,,,Table 3 p.5 값 6.14 ± 0.04 및 시료·조건 일치
+PMC12213297,t01-0019,정확,,,Table 3 p.5 값 6.09 ± 0.01 및 시료·조건 일치
+PMC12213297,t01-0020,정확,,,Table 3 p.5 값 6.07 ± 0.09 및 시료·조건 일치
+PMC12213297,t01-0021,정확,,,Table 3 p.5 값 6.06 ± 0.10 및 시료·조건 일치
+PMC12213297,t01-0022,정확,,,Table 3 p.5 값 0.14 ± 0.01 및 시료·조건 일치
+PMC12213297,t01-0023,정확,,,Table 3 p.5 값 0.13 ± 0.02 및 시료·조건 일치
+PMC12213297,t01-0024,정확,,,Table 3 p.5 값 0.12 ± 0.01 및 시료·조건 일치
+PMC12213297,t01-0025,정확,,,Table 3 p.5 값 0.15 ± 0.02 및 시료·조건 일치
+PMC12213297,t01-0026,정확,,,Table 3 p.5 값 0.14 ± 0.02 및 시료·조건 일치
+PMC12213297,t01-0027,정확,,,Table 3 p.5 값 0.14 ± 0.01 및 시료·조건 일치
+PMC12213297,t01-0028,정확,,,Table 3 p.5 값 0.13 ± 0.02 및 시료·조건 일치
+PMC12213297,t01-0029,정확,,,Table 3 p.5 값 0.13 ± 0.01 및 시료·조건 일치
+PMC12213297,t01-0030,정확,,,Table 3 p.5 값 0.13 ± 0.02 및 시료·조건 일치
+PMC12213297,t01-0031,정확,,,Table 3 p.5 값 0.14 ± 0.03 및 시료·조건 일치
+PMC12213297,t01-0032,정확,,,Table 3 p.5 값 0.14 ± 0.01 및 시료·조건 일치
+PMC12213297,t01-0033,정확,,,Table 3 p.5 값 0.15 ± 0.01 및 시료·조건 일치
+PMC12213297,t01-0034,정확,,,Table 3 p.5 값 0.13 ± 0.01 및 시료·조건 일치
+PMC12213297,t01-0035,정확,,,Table 3 p.5 값 0.11 ± 0.01 및 시료·조건 일치
+PMC12213297,t01-0036,정확,,,Table 3 p.5 값 0.13 ± 0.01 및 시료·조건 일치
+PMC12213297,t01-0037,정확,,,Table 3 p.5 값 0.14 ± 0.01 및 시료·조건 일치
+PMC12213297,t01-0038,정확,,,Table 3 p.5 값 0.14 ± 0.01 및 시료·조건 일치
+PMC12213297,t01-0039,정확,,,Table 3 p.5 값 0.14 ± 0.01 및 시료·조건 일치
+PMC12213297,t01-0040,정확,,,Table 3 p.5 값 0.14 ± 0.02 및 시료·조건 일치
+PMC12213297,t01-0041,정확,,,Table 3 p.5 값 0.14 ± 0.02 및 시료·조건 일치
+PMC12213297,t01-0042,정확,,,Table 3 p.5 값 31.28 ± 1.07 및 시료·조건 일치
+PMC12213297,t01-0043,정확,,,Table 3 p.5 값 32.34 ± 2.84 및 시료·조건 일치
+PMC12213297,t01-0044,정확,,,Table 3 p.5 값 33.47 ± 2.08 및 시료·조건 일치
+PMC12213297,t01-0045,정확,,,Table 3 p.5 값 30.78 ± 2.70 및 시료·조건 일치
+PMC12213297,t01-0046,정확,,,Table 3 p.5 값 31.59 ± 3.07 및 시료·조건 일치
+PMC12213297,t01-0047,정확,,,Table 3 p.5 값 31.28 ± 1.07 및 시료·조건 일치
+PMC12213297,t01-0048,정확,,,Table 3 p.5 값 31.91 ± 2.91 및 시료·조건 일치
+PMC12213297,t01-0049,정확,,,Table 3 p.5 값 33.87 ± 2.31 및 시료·조건 일치
+PMC12213297,t01-0050,정확,,,Table 3 p.5 값 30.91 ± 2.61 및 시료·조건 일치
+PMC12213297,t01-0051,정확,,,Table 3 p.5 값 33.01 ± 2.84 및 시료·조건 일치
+PMC12213297,t01-0052,정확,,,Table 3 p.5 값 31.28 ± 1.07 및 시료·조건 일치
+PMC12213297,t01-0053,정확,,,Table 3 p.5 값 31.99 ± 2.86 및 시료·조건 일치
+PMC12213297,t01-0054,정확,,,Table 3 p.5 값 31.91 ± 2.56 및 시료·조건 일치
+PMC12213297,t01-0055,정확,,,Table 3 p.5 값 30.84 ± 2.66 및 시료·조건 일치
+PMC12213297,t01-0056,정확,,,Table 3 p.5 값 30.88 ± 1.33 및 시료·조건 일치
+PMC12213297,t01-0057,정확,,,Table 3 p.5 값 31.28 ± 1.07 및 시료·조건 일치
+PMC12213297,t01-0058,정확,,,Table 3 p.5 값 32.21 ± 2.43 및 시료·조건 일치
+PMC12213297,t01-0059,정확,,,Table 3 p.5 값 33.87 ± 2.61 및 시료·조건 일치
+PMC12213297,t01-0060,정확,,,Table 3 p.5 값 31.24 ± 2.29 및 시료·조건 일치
+PMC12213297,t01-0061,정확,,,Table 3 p.5 값 33.01 ± 2.84 및 시료·조건 일치
+PMC12250967,t01-0062,정확,,,Table 1 p.2 값 4.90 ± 0.08 및 시료·조건 일치
+PMC12250967,t01-0063,정확,,,Table 1 p.2 값 4.87 ± 0.08 및 시료·조건 일치
+PMC12250967,t01-0064,정확,,,Table 1 p.2 값 5.20 ± 0.07 및 시료·조건 일치
+PMC12250967,t01-0065,정확,,,Table 1 p.2 값 5.30 ± 0.17 및 시료·조건 일치
+PMC12250967,t01-0066,정확,,,Table 1 p.2 값 5.30 ± 0.07 및 시료·조건 일치
+PMC12250967,t01-0067,정확,,,Table 1 p.2 값 5.51 ± 0.13 및 시료·조건 일치
+PMC12250967,t01-0068,정확,,,Table 1 p.2 값 4.90 ± 0.10 및 시료·조건 일치
+PMC12250967,t01-0069,정확,,,Table 1 p.2 값 5.46 ± 0.13 및 시료·조건 일치
+PMC12250967,t01-0070,정확,,,Table 1 p.2 값 4.70 ± 0.15 및 시료·조건 일치
+PMC12250967,t01-0071,정확,,,Table 1 p.2 값 5.49 ± 0.07 및 시료·조건 일치
+PMC12250967,t01-0072,정확,,,Table 1 p.2 값 4.40 ± 0.13 및 시료·조건 일치
+PMC12250967,t01-0073,정확,,,Table 1 p.2 값 5.16 ± 0.17 및 시료·조건 일치
+PMC12250967,t01-0074,정확,,,Table 1 p.2 값 4.20 ± 0.03 및 시료·조건 일치
+PMC12250967,t01-0075,정확,,,Table 1 p.2 값 4.97 ± 0.08 및 시료·조건 일치
+PMC12250967,t01-0076,정확,,,Table 1 p.2 값 4.10 ± 0.19 및 시료·조건 일치
+PMC12250967,t01-0077,정확,,,Table 1 p.2 값 4.57 ± 0.08 및 시료·조건 일치
+PMC12250967,t01-0078,정확,,,Table 1 p.2 값 4.00 ± 0.05 및 시료·조건 일치
+PMC12250967,t01-0079,정확,,,Table 1 p.2 값 4.19 ± 0.08 및 시료·조건 일치
+PMC12250967,t01-0080,정확,,,Table 1 p.2 값 3.90 ± 0.02 및 시료·조건 일치
+PMC12250967,t01-0081,정확,,,Table 1 p.2 값 3.99 ± 0.01 및 시료·조건 일치
+PMC12250967,t01-0082,정확,,,Table 1 p.2 값 3.90 ± 0.02 및 시료·조건 일치
+PMC12250967,t01-0083,정확,,,Table 1 p.2 값 3.97 ± 0.01 및 시료·조건 일치
+PMC12250967,t01-0084,정확,,,Table 2 p.2 값 0.09 ± 0.01 및 시료·조건 일치
+PMC12250967,t01-0085,정확,,,Table 2 p.2 값 0.09 ± 0.01 및 시료·조건 일치
+PMC12250967,t01-0086,정확,,,Table 2 p.2 값 0.53 ± 0.05 및 시료·조건 일치
+PMC12250967,t01-0087,정확,,,Table 2 p.2 값 0.34 ± 0.03 및 시료·조건 일치
+PMC12250967,t01-0088,정확,,,Table 3 p.3 값 0.00 ± 0.00 및 시료·조건 일치
+PMC12250967,t01-0089,정확,,,Table 3 p.3 값 0.02 ± 0.00 및 시료·조건 일치
+PMC12250967,t01-0090,정확,,,Table 3 p.3 값 0.02 ± 0.00 및 시료·조건 일치
+PMC12250967,t01-0091,정확,,,Table 3 p.3 값 0.00 ± 0.00 및 시료·조건 일치
+PMC12250967,t01-0092,정확,,,Table 3 p.3 값 0.01 ± 0.00 및 시료·조건 일치
+PMC12250967,t01-0093,정확,,,Table 3 p.3 값 0.02 ± 0.00 및 시료·조건 일치
+PMC12250967,t01-0094,정확,,,Table 3 p.3 값 0.03 ± 0.00 및 시료·조건 일치
+PMC12250967,t01-0095,정확,,,Table 3 p.3 값 0.00 ± 0.00 및 시료·조건 일치
+PMC12250967,t01-0096,정확,,,Table 3 p.3 값 0.19 ± 0.01 및 시료·조건 일치
+PMC12250967,t01-0097,정확,,,Table 3 p.3 값 0.38 ± 0.01 및 시료·조건 일치
+PMC12250967,t01-0098,정확,,,"Table 3 0.56 ± 0.01 일치(본문 0.56 ± 0.04와 SD 불일치는 원문 문제, 표 값 채택 타당)"
+PMC12250967,t01-0099,정확,,,Table 3 p.3 값 0.02 ± 0.01 및 시료·조건 일치
+PMC12250967,t01-0100,정확,,,Table 3 p.3 값 0.14 ± 0.01 및 시료·조건 일치
+PMC12250967,t01-0101,정확,,,Table 3 p.3 값 0.37 ± 0.03 및 시료·조건 일치
+PMC12250967,t01-0102,정확,,,"Table 3 0.52 ± 0.04 일치(본문은 ±0.01, 원문 내 불일치)"
+PMC12250967,t01-0103,정확,,,Table 3 p.3 값 0.10 ± 0.02 및 시료·조건 일치
+PMC12250967,t01-0104,정확,,,Table 3 p.3 값 0.21 ± 0.01 및 시료·조건 일치
+PMC12250967,t01-0105,정확,,,Table 3 p.3 값 0.37 ± 0.02 및 시료·조건 일치
+PMC12250967,t01-0106,정확,,,Table 3 p.3 값 0.58 ± 0.03 및 시료·조건 일치
+PMC12250967,t01-0107,정확,,,Table 3 p.3 값 0.10 ± 0.02 및 시료·조건 일치
+PMC12250967,t01-0108,정확,,,Table 3 p.3 값 0.21 ± 0.05 및 시료·조건 일치
+PMC12250967,t01-0109,정확,,,Table 3 p.3 값 0.48 ± 0.11 및 시료·조건 일치
+PMC12250967,t01-0110,정확,,,Table 3 p.3 값 0.69 ± 0.15 및 시료·조건 일치
+PMC12250967,t01-0111,정확,,,Table 3 p.3 값 0.13 ± 0.04 및 시료·조건 일치
+PMC12250967,t01-0112,정확,,,Table 4 p.4 값 7.3 ± 0.1 및 시료·조건 일치
+PMC12250967,t01-0113,정확,,,Table 4 p.4 값 1.9 ± 0.1 및 시료·조건 일치
+PMC12250967,t01-0114,정확,,,Table 4 p.4 값 7.5 ± 0.1 및 시료·조건 일치
+PMC12250967,t01-0115,정확,,,Table 4 p.4 값 3.5 ± 0.3 및 시료·조건 일치
+PMC12250967,t01-0116,정확,,,Table 4 p.4 값 7.6 ± 0.2 및 시료·조건 일치
+PMC12250967,t01-0117,정확,,,Table 4 p.4 값 5.1 ± 0.5 및 시료·조건 일치
+PMC12250967,t01-0118,정확,,,Table 4 p.4 값 8.3 ± 0.0 및 시료·조건 일치
+PMC12250967,t01-0119,정확,,,Table 4 p.4 값 8.2 ± 0.1 및 시료·조건 일치
+PMC12250967,t01-0120,정확,,,Table 4 p.4 값 8.4 ± 0.1 및 시료·조건 일치
+PMC12250967,t01-0121,정확,,,Table 4 p.4 값 8.5 ± 0.1 및 시료·조건 일치
+PMC12250967,t01-0122,정확,,,Table 4 p.4 값 8.4 ± 0.1 및 시료·조건 일치
+PMC12250967,t01-0123,정확,,,Table 4 p.4 값 8.5 ± 0.0 및 시료·조건 일치
+PMC12250967,t01-0124,정확,,,Table 4 p.4 값 7.3 ± 0.1 및 시료·조건 일치
+PMC12250967,t01-0125,정확,,,Table 4 p.4 값 4.9 ± 0.1 및 시료·조건 일치
+PMC12250967,t01-0126,정확,,,Table 4 p.4 값 7.4 ± 0.0 및 시료·조건 일치
+PMC12250967,t01-0127,정확,,,Table 4 p.4 값 5.9 ± 0.3 및 시료·조건 일치
+PMC12250967,t01-0128,정확,,,Table 4 p.4 값 7.6 ± 0.2 및 시료·조건 일치
+PMC12250967,t01-0129,정확,,,Table 4 p.4 값 5.8 ± 0.3 및 시료·조건 일치
+PMC12250967,t01-0130,정확,,,Table 4 p.4 값 8.3 ± 0.0 및 시료·조건 일치
+PMC12250967,t01-0131,정확,,,Table 4 p.4 값 6.6 ± 0.3 및 시료·조건 일치
+PMC12250967,t01-0132,정확,,,Table 4 p.4 값 8.4 ± 0.1 및 시료·조건 일치
+PMC12250967,t01-0133,정확,,,Table 4 p.4 값 6.0 ± 0.5 및 시료·조건 일치
+PMC12250967,t01-0134,정확,,,Table 4 p.4 값 8.3 ± 0.1 및 시료·조건 일치
+PMC12250967,t01-0135,정확,,,Table 4 p.4 값 6.1 ± 0.4 및 시료·조건 일치
+PMC12385461,t01-0136,정확,,,p.2 본문 final salt content 2.3% 일치
+PMC12385461,t01-0137,정확,,,Table 3 p.4 값 5.57 ± 0.01 및 시료·조건 일치
+PMC12385461,t01-0138,정확,,,Table 3 p.4 값 5.57 ± 0.01 및 시료·조건 일치
+PMC12385461,t01-0139,정확,,,Table 3 p.4 값 4.32 ± 0.01 및 시료·조건 일치
+PMC12385461,t01-0140,정확,,,Table 3 p.4 값 4.36 ± 0.0 및 시료·조건 일치
+PMC12385461,t01-0141,정확,,,Table 3 p.4 값 3.98 ± 0.01 및 시료·조건 일치
+PMC12385461,t01-0142,정확,,,Table 3 p.4 값 3.89 ± 0.0 및 시료·조건 일치
+PMC12385461,t01-0143,정확,,,"원문 단위 ""Log CFU""(g/mL 미표기); /g은 가정이나 의미 왜곡 없음 — Table 1 WNC 3.05 ± 0.13 일치"
+PMC12385461,t01-0144,정확,,,"원문 단위 ""Log CFU""(g/mL 미표기); /g은 가정 — Table 1 WNC 3.15 ± 0.09 일치"
+PMC12385461,t01-0145,정확,,,"원문 단위 ""Log CFU""(g/mL 미표기); /g은 가정 — Table 1 SNC 3.12 ± 0.05 일치"
+PMC12385461,t01-0146,정확,,,Table 4 p.5 값 5.497 ± 0.127 및 시료·조건 일치
+PMC12385461,t01-0147,정확,,,Table 4 p.5 값 5.643 ± 0.071 및 시료·조건 일치
+PMC12385461,t01-0148,정확,,,Table 4 p.5 값 8.166 ± 0.045 및 시료·조건 일치
+PMC12385461,t01-0149,정확,,,Table 4 p.5 값 7.285 ± 0.034 및 시료·조건 일치
+PMC12385461,t01-0150,정확,,,Table 4 p.5 값 3.653 ± 0.017 및 시료·조건 일치
+PMC12385461,t01-0151,정확,,,Table 4 p.5 값 5.976 ± 0.166 및 시료·조건 일치
+PMC12385461,t01-0152,정확,,,Table 4 p.5 값 8.484 ± 0.061 및 시료·조건 일치
+PMC12385461,t01-0153,정확,,,Table 4 p.5 값 8.988 ± 0.030 및 시료·조건 일치
+PMC12385461,t01-0154,정확,,,Table 4 p.5 값 6.960 ± 0.117 및 시료·조건 일치
+PMC12385461,t01-0155,정확,,,Table 4 p.5 값 7.693 ± 0.087 및 시료·조건 일치
+PMC12451361,t01-0156,정확,,,p.3 본문 initial pH 5.59 일치
+PMC12451361,t01-0157,정확,,,"p.3 본문 3.65; 직전 문장 ""3.65 to 3.98 on day 28""로 28일 귀속 타당"
+PMC12451361,t01-0158,정확,,,p.3 본문 3.68; 28일 귀속 타당
+PMC12451361,t01-0159,정확,,,"p.3 본문 ""rose from 0.36"" 초기값 일치"
+PMC12451361,t01-0160,정확,,,p.3 본문 1.9 × 10^6 CFU/mL 일치; 접종구 0일은 10^7대로 따로 서술되어 CTL 귀속은 타당
+PMC12563257,t01-0161,정확,,,Table 1 p.4 값 4.88 ± 0.02 및 시료·조건 일치
+PMC12563257,t01-0162,정확,,,Table 1 p.4 값 3.35 ± 0.31 및 시료·조건 일치
+PMC12563257,t01-0163,정확,,,Table 1 p.4 값 16.10 ± 0.10 및 시료·조건 일치
+PMC12563257,t01-0164,정확,,,Table 1 p.4 값 3.62 ± 0.02 및 시료·조건 일치
+PMC12563257,t01-0165,정확,,,Table 1 p.4 값 7.54 ± 0.15 및 시료·조건 일치
+PMC12563257,t01-0166,정확,,,Table 1 p.4 값 18.90 ± 0.10 및 시료·조건 일치
+PMC12563257,t01-0167,정확,,,text p.4 값 21469.78 ± 824.19 및 시료·조건 일치
+PMC12563257,t01-0168,정확,,,text p.4 값 9341.70 ± 538.81 및 시료·조건 일치
+PMC12563257,t01-0169,정확,,,text p.4 값 2553.30 ± 64.29 및 시료·조건 일치
+PMC12563257,t01-0170,정확,,,text p.4 값 18086.70 ± 655.77 및 시료·조건 일치
+PMC12943457,t01-0171,정확,,,"p7 3.2.3: pH ~3.9 by 24 h in MRS (AA001), matches; sample is MRS broth not vegetable (scope issue, not extraction error)"
+PMC13091169,t01-0172,정확,,,"p4: initial pH of all samples 5.82-6.17; lower bound correctly labelled as between-treatment range (rule says range->note, but no mean reported; style only)"
+PMC13091169,t01-0173,정확,,,p4: upper bound 6.17 of initial range; correct
+PMC13091169,t01-0174,정확,,,p4: final range 3.98-4.19; final = week 6 (6-week storage) reasonable
+PMC13091169,t01-0175,정확,,,p4: final range upper 4.19; correct
+PMC13091169,t01-0176,정확,,,"p4: KSA final TA 1.09%, lactic acid eq. % w/w (p2 methods); week 6 correct"
+PMC13091169,t01-0177,정확,,,p4: CK final TA 0.95%; correct
+PMC13091169,t01-0178,정확,,,p4: KSA 0.93% after two weeks; correct
+PMC13091169,t01-0179,정확,,,p4: CK 0.63% after two weeks; correct
+PMC13655590,t01-0180,정확,,,p4 text: pH DMLL10 d1 5.25±0.04; matches
+PMC13655590,t01-0181,정확,,,p4 text: pH DMLL10 d20 4.01±0.01; matches
+PMC13655590,t01-0182,정확,,,p4 text: pH non-starter d1 5.22±0.02; matches
+PMC13655590,t01-0183,정확,,,p4 text: pH KACC12312T d1 5.21±0.03; matches
+PMC13655590,t01-0184,정확,,,p4 text: pH non-starter d20 4.07±0.01; matches
+PMC13655590,t01-0185,정확,,,p4 text: pH KACC12312T d20 3.85±0.01; matches
+PMC13655590,t01-0186,정확,,,p4 text: TA DMLL10 d1 0.37±0.02%; matches
+PMC13655590,t01-0187,정확,,,p4 text: TA DMLL10 d20 0.88±0.04%; matches
+PMC13655590,t01-0188,정확,,,p4 text: TA non-starter initial(d1) 0.32±0.03%; matches
+PMC13655590,t01-0189,정확,,,p4 text: TA KACC initial(d1) 0.35±0.00%; matches
+PMC13655590,t01-0190,정확,,,p4 text: TA non-starter d20 0.82±0.04%; matches
+PMC13655590,t01-0191,정확,,,p4 text: TA KACC d20 0.94±0.05%; matches
+PMC13655590,t01-0192,정확,,,p4 text: MRS viable count DMLL10 d1 6.01±0.05 log CFU/g; matches
+PMC13655590,t01-0193,정확,,,p4 text: DMLL10 d5 7.62±0.01; matches
+PMC13655590,t01-0194,정확,,,p4 text: DMLL10 d20 6.46±0.07; matches
+PMC13655590,t01-0195,정확,,,p4 text: KACC d5 8.28±0.04; matches
+PMC13655590,t01-0196,정확,,,p4 text: KACC d20 6.88±0.26; matches
+PMC13655590,t01-0197,정확,,,p4 text: non-starter d1 3.28±0.07; matches
+PMC13655590,t01-0198,정확,,,p4 text: non-starter d10 7.33±0.11; matches
+PMC13655590,t01-0199,정확,,,p4 text: non-starter d20 6.15±0.05; matches
+PMC13655590,t01-0200,정확,,,"p5 text: lactic DMLL10 d5 370.88±2.78 mg/L; matches (mg/L = per aqueous extract, as in p3 methods)"
+PMC13655590,t01-0201,정확,,,"p5 text: lactic DMLL10 d20 1326.61±6.95; matches (mg/L = per aqueous extract, as in p3 methods)"
+PMC13655590,t01-0202,정확,,,"p5 text: lactic non-starter d20 1543.39±21.84; matches (mg/L = per aqueous extract, as in p3 methods)"
+PMC13655590,t01-0203,정확,,,"p5 text: lactic KACC d20 1291.79±7.56; matches (mg/L = per aqueous extract, as in p3 methods)"
+PMC13655590,t01-0204,정확,,,"p5 text: acetic DMLL10 d5 205.16±4.36; matches (mg/L = per aqueous extract, as in p3 methods)"
+PMC13655590,t01-0205,정확,,,"p5 text: acetic DMLL10 d20 1035.30±1.21; matches (mg/L = per aqueous extract, as in p3 methods)"
+PMC13655590,t01-0206,정확,,,"p5 text: acetic non-starter d20 829.27±18.99; matches (mg/L = per aqueous extract, as in p3 methods)"
+PMC13655590,t01-0207,정확,,,"p5 text: acetic KACC d20 1045.83±30.24; matches (mg/L = per aqueous extract, as in p3 methods)"
+PMC13655590,t01-0208,정확,,,"p5 text: propionic DMLL10 d20 37.14±5.91; matches (mg/L = per aqueous extract, as in p3 methods)"
+PMC13655590,t01-0209,정확,,,"p5 text: propionic non-starter d20 30.41±1.20; matches (mg/L = per aqueous extract, as in p3 methods)"
+PMC13655590,t01-0210,정확,,,"p5 text: propionic KACC d20 11.83±1.51; matches (mg/L = per aqueous extract, as in p3 methods)"
+PMC13655590,t01-0211,정확,,,"p5 text: fumaric DMLL10 d1 8.06±0.21 mg/L; matches (mg/L = per aqueous extract, as in p3 methods)"
+PMC13763389,t01-0212,정확,,,"p4 3.1 (Table S2, 18 h fillet fermentation): fresh juice (0 h) pH 6.30"
+PMC13763389,t01-0213,정확,,,p4: 0 h juice LAB 6.42 log CFU/g
+PMC13763389,t01-0214,정확,,,p4: 6 h juice pH 5.82
+PMC13763389,t01-0215,정확,,,p4: 6 h juice LAB 7.07
+PMC13763389,t01-0216,정확,,,p4: 12 h juice pH 5.48
+PMC13763389,t01-0217,정확,,,p4: 12 h juice LAB 7.98
+PMC13763389,t01-0218,정확,,,p5 3.2.1: reducing sugar 4.74 -> 5.50 mg/g at 30 min marination (6 h SFCCJ); initial = 0 min
+PMC13763389,t01-0219,정확,,,p5: LAB 4.16 initial
+PMC13763389,t01-0220,정확,,,p5: reducing sugar 5.50 mg/g at 30 min
+PMC13763389,t01-0221,정확,,,p5: LAB peak 4.53 log CFU/g at 30 min
+PMC13763389,t01-0222,정확,,,"p7: lactic 832.82 mg/100 g at 30 h; p6 end states later analyses are SFCCJ group only, so SFCCJ is confirmed (not just presumed)"
+PMC13763389,t01-0223,정확,,,p7: acetic 246.40 mg/100 g at 30 h; SFCCJ group (see p6)
+PMC13763389,t01-0224,정확,,,p9 Table 1 pH SFCCJ 0 h = 6.71; value and SD match (checked visually)
+PMC13763389,t01-0225,정확,,,p9 Table 1 pH SFCCJ 6 h = 6.68; value and SD match (checked visually)
+PMC13763389,t01-0226,정확,,,p9 Table 1 pH SFCCJ 12 h = 6.50; value and SD match (checked visually)
+PMC13763389,t01-0227,정확,,,p9 Table 1 pH SFCCJ 18 h = 6.30; value and SD match (checked visually)
+PMC13763389,t01-0228,정확,,,p9 Table 1 pH SFCCJ 24 h = 5.77; value and SD match (checked visually)
+PMC13763389,t01-0229,정확,,,p9 Table 1 pH SFCCJ 30 h = 5.42; value and SD match (checked visually)
+PMC13763389,t01-0230,정확,,,p9 Table 1 pH Control 0 h = 6.69; value and SD match (checked visually)
+PMC13763389,t01-0231,정확,,,p9 Table 1 pH Control 6 h = 6.72; value and SD match (checked visually)
+PMC13763389,t01-0232,정확,,,p9 Table 1 pH Control 12 h = 6.69; value and SD match (checked visually)
+PMC13763389,t01-0233,정확,,,p9 Table 1 pH Control 18 h = 6.53; value and SD match (checked visually)
+PMC13763389,t01-0234,정확,,,p9 Table 1 pH Control 24 h = 6.58; value and SD match (checked visually)
+PMC13763389,t01-0235,정확,,,p9 Table 1 pH Control 30 h = 6.35; value and SD match (checked visually)
+PMC13763389,t01-0236,정확,,,p9 Table 1 LAB SFCCJ 0 h = 4.96; value and SD match (checked visually)
+PMC13763389,t01-0237,정확,,,p9 Table 1 LAB SFCCJ 6 h = 5.43; value and SD match (checked visually)
+PMC13763389,t01-0238,정확,,,p9 Table 1 LAB SFCCJ 12 h = 6.84; value and SD match (checked visually)
+PMC13763389,t01-0239,정확,,,p9 Table 1 LAB SFCCJ 18 h = 7.53; value and SD match (checked visually)
+PMC13763389,t01-0240,정확,,,p9 Table 1 LAB SFCCJ 24 h = 8.74; value and SD match (checked visually)
+PMC13763389,t01-0241,정확,,,p9 Table 1 LAB SFCCJ 30 h = 8.44; value and SD match (checked visually)
+PMC13763389,t01-0242,정확,,,p9 Table 1 LAB Control 0 h = 4.56; value and SD match (checked visually)
+PMC13763389,t01-0243,정확,,,p9 Table 1 LAB Control 6 h = 5.35; value and SD match (checked visually)
+PMC13763389,t01-0244,정확,,,p9 Table 1 LAB Control 12 h = 5.42; value and SD match (checked visually)
+PMC13763389,t01-0245,정확,,,p9 Table 1 LAB Control 18 h = 5.44; value and SD match (checked visually)
+PMC13763389,t01-0246,정확,,,p9 Table 1 LAB Control 24 h = 6.00; value and SD match (checked visually)
+PMC13763389,t01-0247,정확,,,p9 Table 1 LAB Control 30 h = 6.92; value and SD match (checked visually)

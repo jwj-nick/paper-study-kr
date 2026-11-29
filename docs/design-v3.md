@@ -132,7 +132,8 @@ extract → 사람이 엑셀에서 수정 → check가 차이를 수집 → less
 | 3a | 플러그인: 스킬 8개(명령 5 + 방법 3), `plugin.json`, `marketplace.json`, 동기화 스크립트, 빌드 도구 | `claude plugin validate` 통과 ✅ |
 | 3b | collect 자동 수집: OpenAlex·Crossref·PubMed 검색, DOI 중복 제거, 무료 PDF(OpenAlex→Unpaywall) | 실호출 검증 ✅ |
 | 4 | 자동 대시보드 + t01 김치 연습 예제(가상 논문), t02 대기 예시 | 대시보드 생성 ✅ |
-| 4b | t01 실제 논문 파일럿 (10편) | 시간 절감과 오류율 측정 보고서 |
+| 4b-1 | 실제 논문 10편 자율 파일럿 (AI 추출 + AI 감사) | `docs/pilot-4b1.md` ✅ |
+| 4b-2 | 식품 연구자 실사용 파일럿 (10편) | 검수 시간, 수정률, 사람 재검수 |
 | 5 | 심화판 (식품) | 파일럿 결과 반영 |
 | 6 | Pro판 | `design-pro.md` 기준 업그레이드 |
 
