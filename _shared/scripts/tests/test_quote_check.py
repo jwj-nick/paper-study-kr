@@ -24,6 +24,12 @@ CASES = [
     ("09", "문헌", "4.21", "kim2021.pdf", "3", "The pH  decreased to 4.21 after 15 day of fermentation at 4C", "일치(유사)"),
     ("10", "문헌", "4.31", "kim2021.pdf", "3", Q3.replace("4.21", "4.31"), "불일치: 인용 속 숫자가 원문에 없음"),
     ("11", "문헌", "4.210", "kim2021.pdf", "3", Q3, "일치"),
+    # 파일럿 4b-1에서 나온 경우
+    ("12", "문헌", "0.52", "kim2021.pdf", "4 (Table 3)", "t26 Started kimchi | Total Lactic Acid | 0.52 ± 0.04 a,A", "일치(유사)"),
+    ("13", "문헌", "0.52", "kim2021.pdf", "4 (Table 3)", "t26 Unknown group | Total Lactic Acid | 0.52 ± 0.04 a,A", "불일치: 인용 없음"),
+    ("14", "문헌", "18086.70", "kim2021.pdf", "4", "lactic acid increased to 18,086.70 ± 655.77 mg/kg", "일치"),
+    ("15", "문헌", "1.9E6", "kim2021.pdf", "4", "decreased to 1.9 × 106 CFU/mL after 24 h", "일치"),
+    ("16", "문헌", "1.9E5", "kim2021.pdf", "4", "decreased to 1.9 × 106 CFU/mL after 24 h", "불일치: 값이 인용에 없음"),
 ]
 
 
@@ -39,6 +45,11 @@ def main() -> int:
         c.drawString(50, 780, "Day 15   pH   4.21   LAB 8.35 log CFU/g")
         c.showPage()
         c.drawString(50, 800, Q3)
+        c.showPage()
+        c.drawString(50, 800, "Table 3. Organic acids. Total Lactic Acid")
+        c.drawString(50, 780, "t26 Control kimchi 0.40 ± 0.02 a,B Started kimchi 0.52 ± 0.04 a,A")
+        c.drawString(50, 760, "lactic acid increased to 18,086.70 ± 655.77 mg/kg in 7 days.")
+        c.drawString(50, 740, "Total bacteria decreased to 1.9 \u00d7 106 CFU/mL after 24 h.")
         c.showPage()
         c.save()
         with (t / "records/records.csv").open("w", encoding="utf-8-sig", newline="") as f:

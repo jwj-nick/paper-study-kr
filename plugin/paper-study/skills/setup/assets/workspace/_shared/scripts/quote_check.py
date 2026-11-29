@@ -68,12 +68,28 @@ def fuzzy_in(needle: str, hay: str) -> float:
     return best
 
 
+def label_score(label: str, page_text: str) -> float:
+    """표 머리글 조각. 다단 머리글은 추출자가 여러 칸을 이어 적으므로('t0 Started kimchi', 'pH Control')
+    구절이 그대로 없으면 단어마다 따로 찾는다. 단어가 모두 그 쪽에 있으면 통과."""
+    s = fuzzy_in(label, page_text)
+    if s >= FUZZY_OK:
+        return s
+    words = [w for w in re.split(r"[\s()/,;:]+", label) if w]
+    if words and all(w in page_text for w in words):
+        return FUZZY_OK
+    return s
+
+
 def quote_score(quote: str, page_text: str) -> float:
-    """표 인용('행 | 열 | 값')은 조각별로, 일반 인용은 통째로 비교한다."""
+    """표 인용('행 | 열 | 값')은 조각별로, 일반 인용은 통째로 비교한다.
+    마지막 조각(값 칸)은 구절 그대로 있어야 하고, 앞 조각(머리글)은 단어 단위로도 인정한다."""
     q = norm(quote)
     if " | " in q:
         parts = [p.strip() for p in q.split("|") if p.strip()]
-        return min(fuzzy_in(p, page_text) for p in parts) if parts else 0.0
+        if not parts:
+            return 0.0
+        scores = [label_score(p, page_text) for p in parts[:-1]] + [fuzzy_in(parts[-1], page_text)]
+        return min(scores)
     return fuzzy_in(q, page_text)
 
 
@@ -104,8 +120,15 @@ def numbers_missing(quote: str, page_text: str) -> list[str]:
 
 def value_in_quote(value: str, quote: str) -> bool:
     q = norm(quote)
+    q = re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", q)  # 천 단위 쉼표 (18,086.70)
     for form in number_forms(value):
         if re.search(rf"(?<![\d.]){re.escape(form)}(?![\d])", q):
+            return True
+    # 지수 표기: value 1.9E6 ↔ 원문 '1.9 × 10^6' (PDF 텍스트에서 위첨자가 '106'으로 붙는다)
+    m = re.fullmatch(r"\s*([\d.]+)\s*[eE]\s*([+-]?\d+)\s*", value or "")
+    if m:
+        mant, exp = m.group(1), str(int(m.group(2)))
+        if re.search(rf"(?<![\d.]){re.escape(mant)}\s*[×x*]\s*10\s*\^?\s*{re.escape(exp)}(?!\d)", q):
             return True
     return False
 
