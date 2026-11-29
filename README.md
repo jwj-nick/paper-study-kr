@@ -2,10 +2,14 @@
 
 식품 연구자용 문헌·실험 연구 시스템 (Claude Code / Cowork 기반). 시작은 `CLAUDE.md`를 본다.
 
+## 사용자 가이드
+- `plugin/paper-study/GUIDE.md`: 설치, 사용법, 엑셀 읽는 법, 수정 방법, 문제 해결, Claude 채팅으로 고치기
+
 ## 설계 문서
 - `docs/design-v3.md`: 초보판·심화판 (식품, 엑셀 중심). 현재 기준 문서
 - `docs/design-pro.md`: Pro판 (개인용 기술 학습·발행, md 중심). 아이디어 단계
 - `docs/verified-specs.md`: 외부 API·플러그인 사양 검증 기록
+- `docs/pilot-4b1.md`: 실제 논문 10편 자율 파일럿 보고서 (스키마 v0.2의 근거)
 
 ## 구조
 - `plugin/paper-study/`: Cowork·Claude Code 플러그인 (스킬 8개: setup, schema-interview, collect, extract, extraction-trial, check, schema-evolve, summary)
