@@ -64,6 +64,7 @@ python3 _shared/scripts/sync_records.py to-excel topics/tNN-이름
 - 다음 할 일
 
 ## 마무리
+- 대시보드 갱신: `python3 _shared/scripts/build_dashboard.py` (`_control/dashboard.html`을 열면 전체 상태가 보인다. Python을 못 쓰면 건너뛴다)
 - `log.md`: `YYYY-MM-DD | check | 수정 N, 불일치 B, 제안 P | 다음: ...`
 - `handoff.md` 갱신
 

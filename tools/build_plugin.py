@@ -4,8 +4,8 @@
   python3 tools/build_plugin.py          # assets 갱신 + dist/paper-study.zip 생성
   python3 tools/build_plugin.py --check  # assets가 원본과 같은지만 확인 (다르면 exit 1)
 
-원본(단일 출처): 저장소 루트의 _shared/, _control/, topics/_template/, tools/workspace_CLAUDE.md
-복사본: plugin/paper-study/skills/setup/assets/workspace/  (직접 고치지 않는다)
+원본(단일 출처): 저장소 루트의 _shared/, topics/_template/, topics/t01-kimchi/(make_demo.py 생성), tools/workspace_CLAUDE.md
+복사본: plugin/paper-study/skills/setup/assets/  (workspace/ = 빈 작업 폴더, examples/ = 연습용 예제. 직접 고치지 않는다)
 """
 import filecmp
 import shutil
@@ -15,7 +15,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = ROOT / "plugin/paper-study"
-DEST = PLUGIN / "skills/setup/assets/workspace"
+ASSETS = PLUGIN / "skills/setup/assets"
+DEST = ASSETS / "workspace"
 
 # (원본, 작업 폴더 안의 경로)
 FILES = [
@@ -27,9 +28,11 @@ FILES = [
     ("_shared/scripts/quote_check.py", "_shared/scripts/quote_check.py"),
     ("_shared/scripts/sync_records.py", "_shared/scripts/sync_records.py"),
     ("_shared/scripts/build_templates.py", "_shared/scripts/build_templates.py"),
-    ("_control/registry.md", "_control/registry.md"),
+    ("_shared/scripts/build_dashboard.py", "_shared/scripts/build_dashboard.py"),
 ]
-DIRS = [("topics/_template", "topics/_template")]
+# (원본 폴더, assets 기준 경로). registry.md와 dashboard.html은 build_dashboard가 만들므로 넣지 않는다.
+DIRS = [("topics/_template", "workspace/topics/_template"),
+        ("topics/t01-kimchi", "examples/t01-kimchi")]
 EMPTY_DIRS = ["_shared/library", "_control/weekly"]
 
 
@@ -38,7 +41,7 @@ def planned() -> list[tuple[Path, Path]]:
     for s, d in DIRS:
         for p in sorted((ROOT / s).rglob("*")):
             if p.is_file():
-                out.append((p, DEST / d / p.relative_to(ROOT / s)))
+                out.append((p, ASSETS / d / p.relative_to(ROOT / s)))
     for d in EMPTY_DIRS:
         out.append((None, DEST / d / ".gitkeep"))
     return out
@@ -52,7 +55,7 @@ def check() -> int:
         elif src is not None and not filecmp.cmp(src, dst, shallow=False):
             bad.append(f"다름: {dst.relative_to(ROOT)}")
     expected = {dst for _, dst in planned()}
-    for p in DEST.rglob("*"):
+    for p in ASSETS.rglob("*"):
         if p.is_file() and p not in expected:
             bad.append(f"남는 파일: {p.relative_to(ROOT)}")
     for b in bad:
@@ -62,8 +65,8 @@ def check() -> int:
 
 
 def build():
-    if DEST.exists():
-        shutil.rmtree(DEST)
+    if ASSETS.exists():
+        shutil.rmtree(ASSETS)
     for src, dst in planned():
         dst.parent.mkdir(parents=True, exist_ok=True)
         if src is None:
@@ -77,7 +80,7 @@ def build():
         for p in sorted(PLUGIN.rglob("*")):
             if p.is_file() and "__pycache__" not in p.parts:
                 z.write(p, Path("paper-study") / p.relative_to(PLUGIN))
-    print(f"assets 갱신: {DEST.relative_to(ROOT)}\nzip: {zpath.relative_to(ROOT)} ({zpath.stat().st_size // 1024} KB)")
+    print(f"assets 갱신: {ASSETS.relative_to(ROOT)}\nzip: {zpath.relative_to(ROOT)} ({zpath.stat().st_size // 1024} KB)")
 
 
 if __name__ == "__main__":

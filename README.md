@@ -11,12 +11,16 @@
 - `plugin/paper-study/`: Cowork·Claude Code 플러그인 (스킬 8개: setup, schema-interview, collect, extract, extraction-trial, check, schema-evolve, summary)
 - `.claude-plugin/marketplace.json`: GitHub 마켓플레이스 등록용
 - `_shared/`, `_control/`, `topics/_template/`: 작업 폴더 원본 (플러그인 setup이 이것을 복사해 사용자 폴더를 만든다)
+- `topics/t01-kimchi/`: 연습용 예제 (가상 논문 2편, 검수 연습용 실수 포함) · `topics/t02-packaging/`: 대기 주제 예시
+- `_control/dashboard.html`: 주제×단계 신호등과 "오늘 내가 할 일" (자동 생성)
 
 ## 개발
 ```
 python3 _shared/scripts/build_templates.py .        # schema.xlsx, template.xlsx 생성
 python3 _shared/scripts/tests/test_quote_check.py   # 인용 대조 테스트
 python3 _shared/scripts/tests/test_sync_records.py  # 엑셀↔정본 동기화 테스트
+python3 tools/make_demo.py                          # 예제 주제 t01(가상 논문)·t02 생성 + 대시보드
+python3 _shared/scripts/build_dashboard.py .        # _control/dashboard.html, registry.md 생성
 python3 tools/build_plugin.py                       # 플러그인 assets 갱신 + dist/paper-study.zip
 python3 tools/build_plugin.py --check               # assets가 원본과 같은지 확인
 claude plugin validate ./plugin/paper-study

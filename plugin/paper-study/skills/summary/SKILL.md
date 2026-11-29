@@ -31,6 +31,7 @@ description: 주제의 정리된 값으로 요약 워드 문서와 비교표를 
 - 워드 생성 도구(docx 스킬 등)가 있으면 쓴다. 없으면 같은 내용을 `views/tNN_요약_YYYYMMDD.md`로 만든다.
 
 ## 마무리
+- 대시보드 갱신: `python3 _shared/scripts/build_dashboard.py` (`_control/dashboard.html`을 열면 전체 상태가 보인다. Python을 못 쓰면 건너뛴다)
 - `insights.md`에 이번 요약의 핵심 발견과 근거 record_id를 덧붙인다.
 - `log.md`: `YYYY-MM-DD | summary | 문서 생성, 값 N개 사용 | 다음: ...`
 - `handoff.md` 갱신

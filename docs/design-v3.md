@@ -129,7 +129,8 @@ extract → 사람이 엑셀에서 수정 → check가 차이를 수집 → less
 | 2 | 코어: `_shared/CLAUDE.md`, 코어 스키마, 주제 엑셀 템플릿, 인용 대조 스크립트 | 빈 템플릿으로 엑셀 생성 확인 ✅ |
 | 3a | 플러그인: 스킬 8개(명령 5 + 방법 3), `plugin.json`, `marketplace.json`, 동기화 스크립트, 빌드 도구 | `claude plugin validate` 통과 ✅ |
 | 3b | collect 자동 수집: OpenAlex·Crossref·PubMed·Unpaywall | API 공식 문서 재검증 후 |
-| 4 | food 팩 + t01 김치 파일럿 (논문 10편) | 시간 절감과 오류율 측정 보고서 |
+| 4 | 자동 대시보드 + t01 김치 연습 예제(가상 논문), t02 대기 예시 | 대시보드 생성 ✅ |
+| 4b | t01 실제 논문 파일럿 (10편) | 시간 절감과 오류율 측정 보고서 |
 | 5 | 심화판 (식품) | 파일럿 결과 반영 |
 | 6 | Pro판 | `design-pro.md` 기준 업그레이드 |
 

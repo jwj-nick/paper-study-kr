@@ -23,8 +23,10 @@
 - 날짜는 `YYYY-MM-DD`.
 
 ## 설정
-- `_shared/config.yaml`: `level`(basic | advanced), `pack`(food), 활성 주제 목록
+- `_shared/config.yaml`: `level`(basic | advanced), `pack`(food), `schema_version`
+- 주제 상태(대기 | 활성 | 완료)는 각 주제 `CLAUDE.md`의 `상태:` 줄 하나로만 관리한다.
 - 동시 활성 주제는 최대 3개. 4번째 주제는 `대기`로 둔다.
+- 전체 현황은 `_control/dashboard.html`과 `registry.md`. 둘 다 `build_dashboard.py`가 자동 생성한다.
 
 ## 세션 공통 절차
 - 시작: 주제 `CLAUDE.md`, `log.md` 마지막 20줄, `inbox/`를 읽는다.

@@ -40,6 +40,7 @@ PDF마다:
 엑셀을 저장하기 전에 사용자가 그 파일을 열어 두었으면 닫아 달라고 한다.
 
 ## 마무리
+- 대시보드 갱신: `python3 _shared/scripts/build_dashboard.py` (`_control/dashboard.html`을 열면 전체 상태가 보인다. Python을 못 쓰면 건너뛴다)
 - `log.md`: `YYYY-MM-DD | collect | 신규 N편, 중복 M편, PDF 필요 K편 | 다음: 포함 여부 표시 후 extract`
 - `handoff.md` 갱신, 엑셀 `안내` 시트의 단계 갱신
 - 사용자 안내: "엑셀 `논문목록`에서 '포함' 열을 골라 주세요. PDF가 필요한 논문은 `inbox/`에 넣어 주세요. 끝나면 `/paper-study:extract`."

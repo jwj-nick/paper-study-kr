@@ -43,6 +43,7 @@ description: 포함으로 고른 논문 PDF에서 측정값을 원문 인용·�
 - PDF를 수정하거나 이름을 바꾸지 않는다.
 
 ## 마무리
+- 대시보드 갱신: `python3 _shared/scripts/build_dashboard.py` (`_control/dashboard.html`을 열면 전체 상태가 보인다. Python을 못 쓰면 건너뛴다)
 - `log.md`: `YYYY-MM-DD | extract | N편 M행, 인용 불일치 K행 | 다음: 엑셀 검수 후 check`
 - `handoff.md` 갱신
 - 사용자 안내: "엑셀 `추출값`에서 빨간 행과 노란 행만 확인해 주세요. 틀린 칸은 그 자리에서 고치면 됩니다. 끝나면 **새 대화에서** `/paper-study:check`를 실행해 주세요." (검증은 추출한 대화와 분리한다)

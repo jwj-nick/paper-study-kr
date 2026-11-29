@@ -13,7 +13,7 @@ description: 사람이 반복해서 고친 내용(lessons.md, edits.csv)을 분�
 - 주제 `lessons.md`: 유형별 누적 수정
 - `records/edits.csv`: 실제 수정 내역 (before → after)
 - `_shared/schema/schema.xlsx`: 현재 코어, 프리셋, 용어집, 단위
-- 다른 활성 주제의 `lessons.md` (같은 수정이 여러 주제에서 나오면 공통 규칙 후보)
+- 다른 활성 주제(`상태: 활성`)의 `lessons.md` (같은 수정이 여러 주제에서 나오면 공통 규칙 후보)
 
 ### 제안 조건
 같은 내용의 수정이 누적 3건 이상. 이미 `제안` 시트에 같은 제안이 있으면 근거만 덧붙인다.
