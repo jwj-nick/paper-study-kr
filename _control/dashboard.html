@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>연구 대시보드</title>
+<style>
+:root{--bg:#f7f7f5;--fg:#1d1d1f;--mut:#6b6b70;--card:#fff;--line:#e3e3e0;--green:#2e9d5b;--yellow:#e0a800;--red:#d64545;--gray:#b9b9bd;--accent:#1f4e78}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151517;--fg:#ececee;--mut:#9a9aa0;--card:#1f1f22;--line:#333338;--gray:#55555b;--accent:#8fb8e0}}
+:root[data-theme="dark"]{--bg:#151517;--fg:#ececee;--mut:#9a9aa0;--card:#1f1f22;--line:#333338;--gray:#55555b;--accent:#8fb8e0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
+main{max-width:1040px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:22px;margin:0 0 4px}.meta{color:var(--mut);font-size:13px;margin-bottom:20px}
+h2{font-size:16px;margin:28px 0 10px}
+.todo{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--yellow);border-radius:8px;padding:12px 16px}
+.todo ul{margin:0;padding-left:18px}.warn{color:var(--red);font-weight:600}
+.wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:620px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{font-size:13px;color:var(--mut);font-weight:600}tbody tr:last-child>*{border-bottom:0}
+.tid{font-weight:700}.tname{font-weight:400}.tstate{font-size:12px;color:var(--mut)}
+tr.dim{opacity:.55}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+.dot.green{background:var(--green)}.dot.yellow{background:var(--yellow)}.dot.red{background:var(--red)}.dot.gray{background:var(--gray)}
+.txt{font-size:13px}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.card h3{font-size:15px;margin:0 0 8px}.card p{margin:4px 0;font-size:13px}
+.k{display:inline-block;min-width:36px;color:var(--mut)}code{font-size:12px;word-break:break-all}
+</style></head><body><main>
+<h1>연구 대시보드</h1>
+<div class="meta">생성 2026-11-29 06:10 · 판 basic · 스키마 v0.2 · 활성 주제 <span class="">1/3</span></div>
+<h2>오늘 내가 할 일</h2>
+<div class="todo"><ul><li><b>t01-kimchi</b> 논문목록에서 포함/제외 고르기 1편</li><li><b>t01-kimchi</b> PDF를 inbox/에 넣기 1편</li><li><b>t01-kimchi</b> 시험 추출 13행 전체 확인 (빨간 행 2) → 새 대화에서 check</li></ul></div>
+<h2>주제 × 단계</h2>
+<div class="wrap"><table><thead><tr><th>주제</th><th>수집</th><th>추출</th><th>검수</th><th>요약</th></tr></thead><tbody><tr class=""><th scope="row"><div class="tid">t01-kimchi</div><div class="tname">김치 발효·숙성</div><div class="tstate">활성</div></th><td><span class="dot yellow" title="내 차례"></span><span class="txt">포함 선택 1 · PDF 필요 1</span></td><td><span class="dot yellow" title="내 차례"></span><span class="txt">시험 추출 중 · 13행</span></td><td><span class="dot yellow" title="내 차례"></span><span class="txt">빨간 행 2 · 미검수 14</span></td><td><span class="dot gray" title="시작 전"></span><span class="txt">없음</span></td></tr><tr class="dim"><th scope="row"><div class="tid">t02-packaging</div><div class="tname">식품 저장성·포장</div><div class="tstate">대기</div></th><td><span class="dot gray" title="시작 전"></span><span class="txt">논문 없음</span></td><td><span class="dot gray" title="시작 전"></span><span class="txt">시작 전</span></td><td><span class="dot gray" title="시작 전"></span><span class="txt">시작 전</span></td><td><span class="dot gray" title="시작 전"></span><span class="txt">없음</span></td></tr></tbody></table></div>
+<div class="legend"><span><span class="dot green"></span>완료</span><span><span class="dot yellow"></span>내 차례</span><span><span class="dot red"></span>막힘</span><span><span class="dot gray"></span>시작 전</span></div>
+<h2>주제별 상태</h2>
+<div class="cards"><section class="card"><h3>t01-kimchi · 김치 발효·숙성</h3><p><span class="k">다음</span>엑셀 전체 검수 후 check</p><p><span class="k">최근</span><code>2026-11-29 | extraction-trial | trial-1 시작, 샘플 2편 13행 (예제는 2편) | 다음: 엑셀 전체 검수 후 check</code></p></section><section class="card"><h3>t02-packaging · 식품 저장성·포장</h3><p><span class="k">다음</span>활성 주제가 끝나면 collect</p><p><span class="k">최근</span><code>2026-11-29 | setup | 주제 생성 (대기) | 다음: 활성 주제가 끝나면 collect</code></p></section></div>
+</main></body></html>

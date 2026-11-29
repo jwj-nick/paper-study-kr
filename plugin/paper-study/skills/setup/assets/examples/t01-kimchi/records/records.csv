@@ -1,0 +1,15 @@
+﻿record_id,kind,doi_or_exp_id,sample,condition,measure,analyte,value,value_max,flag,sd,unit,method,source_file,page,quote,confidence,status,note
+t01-0001,문헌,10.5555/demo.2019.001,배추김치,염도=2.5%; 온도=4°C; 기간_일=0,pH,,5.85,,,,-,pH meter,demo_park2019.pdf,3 (Table 1),Day 0 | 4 C | 5.85,상,미검수,trial-1
+t01-0002,문헌,10.5555/demo.2019.001,배추김치,염도=2.5%; 온도=4°C; 기간_일=7,pH,,5.21,,,,-,pH meter,demo_park2019.pdf,3 (Table 1),Day 7 | 4 C | 5.12,상,미검수,trial-1
+t01-0003,문헌,10.5555/demo.2019.001,배추김치,염도=2.5%; 온도=4°C; 기간_일=14,pH,,4.61,,,,-,pH meter,demo_park2019.pdf,3 (Table 1),Day 14 | 4 C | 4.61,상,미검수,trial-1
+t01-0004,문헌,10.5555/demo.2019.001,배추김치,염도=2.5%; 온도=10°C; 기간_일=7,pH,,4.38,,,,-,pH meter,demo_park2019.pdf,3 (Table 1),Day 7 | 10 C | 4.38,상,미검수,trial-1
+t01-0005,문헌,10.5555/demo.2019.001,배추김치,염도=2.5%; 온도=10°C; 기간_일=14,pH,,4.02,,,,-,pH meter,demo_park2019.pdf,3 (Table 1),Day 14 | 10 C | 4.02,상,미검수,trial-1
+t01-0006,문헌,10.5555/demo.2019.001,배추김치,염도=2.5%; 온도=4°C; 기간_일=7,젖산균 수,,6.45,,,,CFU/g,MRS agar,demo_park2019.pdf,3 (Table 1),Day 7 | 4 C | 6.45,상,미검수,trial-1
+t01-0007,문헌,10.5555/demo.2019.001,배추김치,염도=2.5%; 온도=4°C; 기간_일=14,젖산균 수,,7.92,,,,CFU/g,MRS agar,demo_park2019.pdf,3 (Table 1),Day 14 | 4 C | 7.92,상,미검수,trial-1
+t01-0008,문헌,10.5555/demo.2019.001,배추김치,염도=2.5%; 온도=10°C; 기간_일=14,적정산도,,0.92,,,,% (as lactic acid),,demo_park2019.pdf,3,"At 10 C, titratable acidity reached 0.92% on day 14",상,미검수,trial-1
+t01-0009,문헌,10.5555/demo.2019.001,배추김치,염도=2.5%; 온도=4°C; 기간_일=14,적정산도,,0.48,,,,% (as lactic acid),,demo_park2019.pdf,4,while at 4 C it was 0.48% on day 14,중,미검수,trial-1; 조건은 앞 문장에서 이어짐
+t01-0010,문헌,10.5555/demo.2022.002,배추김치,염도=2.0%; 온도=4°C; 기간_일=14,pH,,4.35,,,,-,pH meter,demo_choi2022.pdf,3,The pH of the 2.0% salinity kimchi decreased to 4.35 on day 14,상,미검수,trial-1
+t01-0011,문헌,10.5555/demo.2022.002,배추김치,염도=3.0%; 온도=4°C; 기간_일=14,pH,,4.78,,,,-,pH meter,demo_choi2022.pdf,3,the 3.0% salinity kimchi showed a pH of 4.78 on day 14,상,미검수,trial-1
+t01-0012,문헌,10.5555/demo.2022.002,배추김치,염도=2.0%; 온도=4°C; 기간_일=28,pH,,4.05,,,,-,pH meter,demo_choi2022.pdf,3,"On day 28, the pH values were 4.05 and 4.29, respectively.",중,미검수,trial-1; 'respectively' 순서 해석
+t01-0013,문헌,10.5555/demo.2022.002,배추김치,염도=3.0%; 온도=4°C; 기간_일=28,pH,,4.29,,,,-,pH meter,demo_choi2022.pdf,3,"On day 28, the pH values were 4.05 and 4.29, respectively.",중,미검수,trial-1; 'respectively' 순서 해석
+t01-0014,실험,EXP-2026-01,배추김치(자체 제조),염도=2.5%; 온도=4°C; 기간_일=14,pH,,4.55,,,0.04,-,pH meter,실험노트_2026-01.xlsx,,,상,미검수,예제 실험값

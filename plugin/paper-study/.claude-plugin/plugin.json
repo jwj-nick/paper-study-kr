@@ -1,0 +1,9 @@
+{
+  "name": "paper-study",
+  "version": "0.2.0",
+  "description": "식품 연구자용 문헌·실험 연구 도우미. 엑셀 하나로 논문 수집, 값 추출, 원문 대조 검증, 요약까지.",
+  "author": { "name": "paper-study-kr" },
+  "repository": "https://github.com/jwj-nick/paper-study-kr",
+  "license": "MIT",
+  "keywords": ["research", "literature-review", "food-science", "excel", "korean"]
+}

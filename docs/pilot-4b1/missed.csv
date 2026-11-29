@@ -1,0 +1,10 @@
+﻿paper,measure,sample,condition,value,page,where
+PMC12451361,pH,전 시료(CTL·스타터 8종) 범위,발효 7일,4.05–4.75 (처리구 간 범위),3,text
+PMC12451361,pH,전 시료 범위,발효 28일,3.65–3.98 (처리구 간 범위),3,text
+PMC12451361,pH,스타터 김치 대부분,발효 28일(문맥),3.90–4.00 (범위),3,text
+PMC12451361,적정산도,전 시료 범위,발효 7일,0.56–1.31 % (처리구 간 범위),3,text
+PMC12451361,적정산도,전 시료 범위,발효 14일,1.05–1.66 % (처리구 간 범위),3,text
+PMC12451361,젖산균 수,스타터 접종구 범위,발효 7일(0일→7일 증가 서술),3.3×10^7–2.3×10^8 CFU/mL (범위; 최고 WiKim0190),3,text
+PMC12943457,pH,AA001 starter-fermented vegetable (Yingcai) environment,"fermentation established by AA001 (Discussion, generic)",3.0-4.0 (range),10,text
+PMC12943457,염도,AA001 starter-fermented vegetable (Yingcai) environment,"fermentation established by AA001 (Discussion, generic)",2-5 % NaCl (range),10,text
+PMC13655590,유기산 함량,"fumaric acid, all three kimchi groups (non-starter, DMLL10, KACC 12312T)","4°C, all fermentation days",<10 mg/L (upper bound),5,text
