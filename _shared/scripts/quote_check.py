@@ -74,7 +74,7 @@ def label_score(label: str, page_text: str) -> float:
     s = fuzzy_in(label, page_text)
     if s >= FUZZY_OK:
         return s
-    words = [w for w in re.split(r"[\s()/,;:]+", label) if w]
+    words = [w for w in re.split(r"[\s()/,;:>]+", label) if w]  # '>'는 v0.2 다단 머리글 구분자
     if words and all(w in page_text for w in words):
         return FUZZY_OK
     return s

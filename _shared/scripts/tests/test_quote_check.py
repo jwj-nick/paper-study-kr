@@ -30,6 +30,8 @@ CASES = [
     ("14", "문헌", "18086.70", "kim2021.pdf", "4", "lactic acid increased to 18,086.70 ± 655.77 mg/kg", "일치"),
     ("15", "문헌", "1.9E6", "kim2021.pdf", "4", "decreased to 1.9 × 106 CFU/mL after 24 h", "일치"),
     ("16", "문헌", "1.9E5", "kim2021.pdf", "4", "decreased to 1.9 × 106 CFU/mL after 24 h", "불일치: 값이 인용에 없음"),
+    # v0.2: '묶음행 > 행 | 상위열 > 열 | 값'
+    ("21", "문헌", "0.52", "kim2021.pdf", "4 (Table 3)", "t26 > Started kimchi | Lactic Acid > Total Lactic Acid | 0.52 ± 0.04 a,A", "일치(유사)"),
     # v0.2: flag, value_max
     ("17", "문헌", "", "kim2021.pdf", "4", "CNC | Leuconostoc spp. | ND", "일치", {"flag": "ND"}),
     ("18", "문헌", "3.1", "kim2021.pdf", "4", "CNC | Leuconostoc spp. | ND", "불일치: ND인데 값이 있음", {"flag": "ND"}),
