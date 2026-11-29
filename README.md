@@ -19,6 +19,7 @@
 python3 _shared/scripts/build_templates.py .        # schema.xlsx, template.xlsx 생성
 python3 _shared/scripts/tests/test_quote_check.py   # 인용 대조 테스트
 python3 _shared/scripts/tests/test_sync_records.py  # 엑셀↔정본 동기화 테스트
+python3 _shared/scripts/tests/test_collect.py       # 논문 수집 테스트 (오프라인)
 python3 tools/make_demo.py                          # 예제 주제 t01(가상 논문)·t02 생성 + 대시보드
 python3 _shared/scripts/build_dashboard.py .        # _control/dashboard.html, registry.md 생성
 python3 tools/build_plugin.py                       # 플러그인 assets 갱신 + dist/paper-study.zip

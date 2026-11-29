@@ -97,6 +97,11 @@ UNITS = [
     ("점", "score"),
 ]
 
+# 논문목록 열 (collect.py와 같은 정의). 포함은 J열이어야 드롭다운이 맞는다.
+PAPER_COLS = ["no", "doi", "title", "year", "journal", "authors", "found_by", "PDF 상태", "file", "포함", "메모",
+              "oa_url", "abstract"]
+PDF_STATES = ["자동 저장", "무료 PDF 있음", "inbox 필요", "inbox 확인", "없음"]
+
 HEAD_FONT = Font(bold=True, color="FFFFFF")
 HEAD_FILL = PatternFill("solid", fgColor="1F4E78")
 WRAP = Alignment(wrap_text=True, vertical="top")
@@ -186,9 +191,10 @@ def build_topic(path: Path):
     ws.column_dimensions["A"].width = 100
 
     ws = wb.create_sheet("논문목록")
-    cols = ["no", "doi", "title", "year", "journal", "authors", "found_by", "PDF 상태", "file", "포함", "메모"]
-    header(ws, cols, {"title": 60, "doi": 30, "journal": 24, "authors": 24, "found_by": 18, "file": 22, "메모": 30})
-    dropdown(ws, "H", ["자동 저장", "inbox 필요", "inbox 확인", "없음"])
+    cols = PAPER_COLS
+    header(ws, cols, {"title": 60, "doi": 30, "journal": 24, "authors": 24, "found_by": 18, "file": 22, "메모": 30,
+                      "oa_url": 30, "abstract": 80})
+    dropdown(ws, "H", PDF_STATES)
     dropdown(ws, "J", ["포함", "제외", "보류"])
 
     rec_cols = [c[0] for c in CORE] + ["check"]

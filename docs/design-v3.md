@@ -98,9 +98,11 @@ extract → 사람이 엑셀에서 수정 → check가 차이를 수집 → less
 
 ## 7. 논문 수집
 
-- 서지: OpenAlex, Crossref, PubMed (ScienceON은 승인 절차가 있어 선택 기능)
+- 서지: OpenAlex(주력, 키 없이 시작), Crossref(보완), PubMed(의학 쪽 주제에서 선택). ScienceON·KCI는 사양 미확인으로 수동 검색 안내만
 - DOI로 중복 제거. DOI가 없으면 제목과 연도를 정규화해서 비교한다.
-- Unpaywall로 무료 PDF를 확인한다. 무료 PDF는 `sources/`에 저장하고, 나머지는 `논문목록`에 "inbox 필요"로 표시한다.
+- 무료 PDF: OpenAlex `best_oa_location`, 없으면 Unpaywall(이메일 필요)로 확인한다. Unpaywall 검색 API는 2026-09 종료되어 DOI 조회만 쓴다.
+- 저장은 사람이 `포함`으로 고른 논문만 한다. 출판사·PMC가 프로그램의 다운로드를 막으면 우회하지 않고, 엑셀의 링크를 사람이 눌러 받아 `inbox/`에 넣는다 (실측: 시험한 4건 모두 차단).
+- 논문목록 정본은 `records/papers.csv`, 엑셀 `논문목록`은 보기·선택 창이다.
 - API 키와 이메일은 처음 `setup`에서 한 번만 묻고, 작업 폴더의 설정 파일에 저장한다(공유 대상에서 제외).
 - 사양 미확인 항목은 `verified-specs.md` 기준으로 구현 전에 재검증한다.
 
@@ -128,7 +130,7 @@ extract → 사람이 엑셀에서 수정 → check가 차이를 수집 → less
 | 1 | 설계 문서 | 이 문서 + `design-pro.md` ✅ |
 | 2 | 코어: `_shared/CLAUDE.md`, 코어 스키마, 주제 엑셀 템플릿, 인용 대조 스크립트 | 빈 템플릿으로 엑셀 생성 확인 ✅ |
 | 3a | 플러그인: 스킬 8개(명령 5 + 방법 3), `plugin.json`, `marketplace.json`, 동기화 스크립트, 빌드 도구 | `claude plugin validate` 통과 ✅ |
-| 3b | collect 자동 수집: OpenAlex·Crossref·PubMed·Unpaywall | API 공식 문서 재검증 후 |
+| 3b | collect 자동 수집: OpenAlex·Crossref·PubMed 검색, DOI 중복 제거, 무료 PDF(OpenAlex→Unpaywall) | 실호출 검증 ✅ |
 | 4 | 자동 대시보드 + t01 김치 연습 예제(가상 논문), t02 대기 예시 | 대시보드 생성 ✅ |
 | 4b | t01 실제 논문 파일럿 (10편) | 시간 절감과 오류율 측정 보고서 |
 | 5 | 심화판 (식품) | 파일럿 결과 반영 |

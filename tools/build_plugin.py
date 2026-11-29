@@ -29,6 +29,7 @@ FILES = [
     ("_shared/scripts/sync_records.py", "_shared/scripts/sync_records.py"),
     ("_shared/scripts/build_templates.py", "_shared/scripts/build_templates.py"),
     ("_shared/scripts/build_dashboard.py", "_shared/scripts/build_dashboard.py"),
+    ("_shared/scripts/collect.py", "_shared/scripts/collect.py"),
 ]
 # (원본 폴더, assets 기준 경로). registry.md와 dashboard.html은 build_dashboard가 만들므로 넣지 않는다.
 DIRS = [("topics/_template", "workspace/topics/_template"),

@@ -27,4 +27,5 @@ Claude Code(터미널)에서는: `/plugin install paper-study --marketplace jwj-
 - 원본 PDF는 수정하지 않습니다.
 - 동시에 진행하는 주제는 3개까지입니다 (검수는 사람이 하기 때문입니다).
 - 동료와는 엑셀과 `records/` 폴더를 공유합니다. PDF와 `secrets.local.yaml`은 공유하지 않습니다.
-- 자동 논문 검색은 준비 중입니다. 지금은 PDF·DOI 목록을 직접 등록합니다.
+- 논문 검색은 OpenAlex·Crossref·PubMed에서 자동으로 합니다 (키 없이 시작). 국내 DB(ScienceON·KCI·RISS)는 검색식만 만들어 드립니다.
+- 무료 PDF는 '포함'으로 고른 논문만 저장합니다. 출판사가 자동 다운로드를 막으면 엑셀의 링크를 눌러 받아 `inbox/`에 넣어 주세요.
