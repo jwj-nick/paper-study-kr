@@ -1,5 +1,7 @@
 # 설계: Pro판 (개인용, 기술 학습·발행)
 
+> **이동 (2026-11-29):** Pro판은 별도 저장소 [`jwj-nick/paper-study-my`](https://github.com/jwj-nick/paper-study-my)에서 진행한다. 최신 설계는 그 저장소의 `docs/design.md`와 `docs/handoff.md`.
+
 상태: **아이디어·계획 정리 단계.** 초보판과 심화판을 완성한 뒤, 그 엔진을 기반으로 업그레이드판으로 구현한다.
 대상: 본인 (video codec HW 20년+, AI 워크플로·technical writing·AI 기반 SW 개발로 확장 중).
 
