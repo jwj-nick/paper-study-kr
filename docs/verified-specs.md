@@ -34,6 +34,7 @@ CLAUDE.md 원칙: 확인되지 않은 API 사양은 구현 전에 공식 문서�
 | **Unpaywall** | ✅ | `GET /v2/:doi?email=` (이메일 필수), 하루 100,000건 이하. 응답 `is_oa`, `oa_status`, `best_oa_location.url_for_pdf`·`url_for_landing_page`·`license`·`version`. **`/v2/search`는 2026-09-18 종료(410), 후속은 OpenAlex** (같은 팀·같은 데이터) | unpaywall.org/products/api, /data-format (브라우저 렌더링으로 확인) |
 | **PubMed E-utilities** | ⚠️ | 공식 문서 페이지는 CAPTCHA로 접근 불가. 실호출로 확인: `esearch.fcgi?db=pubmed&term=&retmode=json` → `idlist`, `esummary.fcgi?db=pubmed&id=&retmode=json` → `articleids`에 `doi`·`pmc`. 응답 헤더 `x-ratelimit-limit: 3` (키 없음) | 실호출만 |
 | **arXiv** (Pro판) | ✅ | 레거시 API(`export.arxiv.org/api/query`, https)는 **3초에 1회, 연결 1개**. 메타데이터는 저장·공유 가능, e-print 본문은 개인·연구 용도, 재배포는 저작권자 허락 필요 | info.arxiv.org/help/api/tou.html |
+| **Europe PMC** | ✅ | REST `https://www.ebi.ac.uk/europepmc/webservices/rest` (공식 OpenAPI: `/v3/api-docs`). `GET /search?query=&format=json&resultType=core` → `pmcid`, `doi`, `license`, `fullTextUrlList`. 질의 필드 `OPEN_ACCESS:y`, `HAS_PDF:y`, `LICENSE:"cc by"`, `PUB_TYPE:"research-article"`, `PUB_YEAR:[a TO b]` 실호출 확인. **`GET /{PMCID}/fullTextXML`** 로 오픈액세스 전문(JATS XML) 수신 확인. API에 PDF 엔드포인트는 없음. 검색 결과의 PDF 링크(`europepmc.org/articles/PMC…?pdf=render`)는 Cloudflare JS 확인 페이지로 막혀 프로그램 다운로드 불가 → 우회하지 않음 | www.ebi.ac.uk/europepmc/webservices/rest/v3/api-docs, 실호출 |
 | ScienceON | ❌ | API Gateway 포털만 확인, 기술 사양 페이지 미확인 → 자동 수집에서 제외, 수동 검색 안내만 | scienceon.kisti.re.kr/apigateway/ |
 | KCI | ❌ | 서버가 이 IP의 접근을 거부 → 제외 | - |
 
