@@ -46,6 +46,8 @@ python3 _shared/scripts/quote_check.py topics/tNN-이름
 | `[불필요]` | 사람이 행 삭제를 확인 |
 
 `lessons.md`에 날짜별로 유형, 규칙 한 줄, 건수, 예시 record_id를 적는다 (형식은 extraction-trial 5절).
+
+**조건 키 통일 (사람 수정이 없어도 매번):** `records.csv`의 `condition`에서 `schema.xlsx` `conditions` 시트에 없는 키를 모은다. 같은 뜻으로 보이는 키가 섞여 있으면(예: `발효일`, `저장일` ↔ `기간_일`) `제안` 시트에 "조건 키 통일" 제안을 쓴다. 강제로 바꾸지 않는다.
 같은 유형·같은 내용의 수정이 **누적 3건 이상**이면 `schema-evolve` 스킬로 개선안을 만든다.
 엑셀 `제안` 시트에 사람이 `승인`한 줄이 있으면 `schema-evolve`로 반영한다.
 

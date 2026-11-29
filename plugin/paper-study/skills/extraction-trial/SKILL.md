@@ -32,7 +32,7 @@ python3 _shared/scripts/sync_records.py to-excel topics/tNN-이름
 
 ## 4. 판정 (check가 끝난 뒤 다시 호출될 때)
 `records/edits.csv`에서 이번 회차(`trial-N`) 행의 수정을 센다.
-- **수정률** = 사람이 바꾼 칸 수 ÷ (시험 행 수 × 주요 칸 수 8: sample, condition, measure, value, unit, source_file, page, quote)
+- **수정률** = 사람이 바꾼 칸 수 ÷ (시험 행 수 × 주요 칸 수 9: sample, condition, measure, analyte, value, unit, source_file, page, quote)
 - 빠진 값(사람이 추가한 행)과 지운 행도 따로 센다.
 
 | 결과 | 조치 |

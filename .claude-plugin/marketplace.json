@@ -7,7 +7,7 @@
       "name": "paper-study",
       "source": "./plugin/paper-study",
       "description": "엑셀 하나로 논문 수집, 값 추출, 원문 대조 검증, 요약",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "category": "research"
     }
   ]

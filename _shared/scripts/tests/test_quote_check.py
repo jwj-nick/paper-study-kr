@@ -8,8 +8,8 @@ from pathlib import Path
 from reportlab.pdfgen import canvas
 
 SCRIPT = Path(__file__).resolve().parents[1] / "quote_check.py"
-H = ("record_id,kind,doi_or_exp_id,sample,condition,measure,value,sd,unit,method,"
-     "source_file,page,quote,confidence,status,note").split(",")
+H = ("record_id,kind,doi_or_exp_id,sample,condition,measure,analyte,value,value_max,flag,sd,unit,method,"
+          "source_file,page,quote,confidence,status,note").split(",")
 Q3 = "The pH decreased to 4.21 after 15 days of fermentation at 4 C."
 # (id, kind, value, source_file, page, quote, 기대 판정 앞부분)
 CASES = [
@@ -30,6 +30,11 @@ CASES = [
     ("14", "문헌", "18086.70", "kim2021.pdf", "4", "lactic acid increased to 18,086.70 ± 655.77 mg/kg", "일치"),
     ("15", "문헌", "1.9E6", "kim2021.pdf", "4", "decreased to 1.9 × 106 CFU/mL after 24 h", "일치"),
     ("16", "문헌", "1.9E5", "kim2021.pdf", "4", "decreased to 1.9 × 106 CFU/mL after 24 h", "불일치: 값이 인용에 없음"),
+    # v0.2: flag, value_max
+    ("17", "문헌", "", "kim2021.pdf", "4", "CNC | Leuconostoc spp. | ND", "일치", {"flag": "ND"}),
+    ("18", "문헌", "3.1", "kim2021.pdf", "4", "CNC | Leuconostoc spp. | ND", "불일치: ND인데 값이 있음", {"flag": "ND"}),
+    ("19", "문헌", "4.05", "kim2021.pdf", "4", "pH ranged from 4.05 to 4.75 on day 7", "일치", {"value_max": "4.75"}),
+    ("20", "문헌", "4.05", "kim2021.pdf", "4", "pH ranged from 4.05 to 4.75 on day 7", "불일치: 최댓값이 인용에 없음", {"value_max": "4.57"}),
 ]
 
 
@@ -50,16 +55,23 @@ def main() -> int:
         c.drawString(50, 780, "t26 Control kimchi 0.40 ± 0.02 a,B Started kimchi 0.52 ± 0.04 a,A")
         c.drawString(50, 760, "lactic acid increased to 18,086.70 ± 655.77 mg/kg in 7 days.")
         c.drawString(50, 740, "Total bacteria decreased to 1.9 \u00d7 106 CFU/mL after 24 h.")
+        c.drawString(50, 720, "CNC Leuconostoc spp. ND Lactobacillus spp. ND")
+        c.drawString(50, 700, "pH ranged from 4.05 to 4.75 on day 7 among starter kimchi.")
         c.showPage()
         c.save()
         with (t / "records/records.csv").open("w", encoding="utf-8-sig", newline="") as f:
             w = csv.writer(f)
             w.writerow(H)
-            for cid, kind, val, src, page, quote, _ in CASES:
-                w.writerow([f"t-{cid}", kind, "10.x", "김치", "", "pH", val, "", "-", "", src, page, quote, "상", "미검수", ""])
+            for case in CASES:
+                cid, kind, val, src, page, quote, _ = case[:7]
+                extra = case[7] if len(case) > 7 else {}
+                row = dict.fromkeys(H, "") | dict(record_id=f"t-{cid}", kind=kind, doi_or_exp_id="10.x", sample="김치",
+                                                  measure="pH", value=val, unit="-", source_file=src, page=page,
+                                                  quote=quote, confidence="상", status="미검수") | extra
+                w.writerow([row[h] for h in H])
         subprocess.run([sys.executable, "-I", str(SCRIPT), str(t)], capture_output=True)
         got = {r["record_id"]: r["check"] for r in csv.DictReader((t / "records/check_report.csv").open(encoding="utf-8-sig"))}
-    fails = [(cid, exp, got.get(f"t-{cid}")) for cid, *_, exp in CASES if got.get(f"t-{cid}") != exp]
+    fails = [(c[0], c[6], got.get(f"t-{c[0]}")) for c in CASES if got.get(f"t-{c[0]}") != c[6]]
     for f in fails:
         print("FAIL", f)
     print(f"{len(CASES) - len(fails)}/{len(CASES)} 통과")

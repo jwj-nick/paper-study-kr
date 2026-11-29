@@ -10,7 +10,7 @@ from openpyxl import load_workbook
 
 ROOT = Path(__file__).resolve().parents[3]
 SCRIPT = ROOT / "_shared/scripts/sync_records.py"
-FIELDS = ("record_id,kind,doi_or_exp_id,sample,condition,measure,value,sd,unit,method,"
+FIELDS = ("record_id,kind,doi_or_exp_id,sample,condition,measure,analyte,value,value_max,flag,sd,unit,method,"
           "source_file,page,quote,confidence,status,note").split(",")
 
 
@@ -48,8 +48,16 @@ def main() -> int:
             w.writerows(rows)
         (t / "records/check_report.csv").write_text("record_id,check,detail\nt01-0001,일치,\n", encoding="utf-8-sig")
 
+        # 예전(v0.1) 엑셀: analyte·value_max·flag 열이 없다 → to-excel이 열을 덧붙여야 함
+        wb0 = load_workbook(t / "views/t01.xlsx")
+        for sname in ("추출값", "실험"):
+            h0 = [c.value for c in wb0[sname][1]]
+            for col in sorted((h0.index(x) + 1 for x in ("analyte", "value_max", "flag")), reverse=True):
+                wb0[sname].delete_cols(col)
+        wb0.save(t / "views/t01.xlsx")
         run("to-excel", t)
         wb = load_workbook(t / "views/t01.xlsx")
+        check("예전 엑셀에 새 열 추가", all(x in [c.value for c in wb["추출값"][1]] for x in ("analyte", "value_max", "flag")))
         ex, lab = wb["추출값"], wb["실험"]
         head = [c.value for c in ex[1]]
         check("문헌 2행이 추출값 시트로", ex.max_row == 3)
@@ -67,7 +75,9 @@ def main() -> int:
         ex.cell(3, ucol).value = "% (as lactic acid)"
         ex.cell(2, scol).value = "확인"
         lab.delete_rows(2, 1)
-        ex.append(["", "문헌", "10.x", "김치", "", "염도", 2.5, "", "%", "", "a.pdf", "4", "salt 2.5%", "상", "", ""])
+        newrow = dict(kind="문헌", doi_or_exp_id="10.x", sample="김치", measure="염도", value=2.5, unit="%",
+                      source_file="a.pdf", page="4", quote="salt 2.5%", confidence="상")
+        ex.append([newrow.get(h, "") for h in head])
         wb.save(t / "views/t01.xlsx")
         out = run("from-excel", t)
         recs = {r["record_id"]: r for r in csv.DictReader((t / "records/records.csv").open(encoding="utf-8-sig"))}
@@ -78,6 +88,7 @@ def main() -> int:
         check("삭제 행은 정본 유지", "t01-0003" in recs)
         check("삭제 요청 기록", any(e["record_id"] == "t01-0003" and "삭제" in e["after"] for e in edits))
         check("새 행 ID 부여", "t01-0004" in recs and recs["t01-0004"]["status"] == "미검수")
+        check("새 행 값이 제 열에", recs["t01-0004"]["value"] == "2.5" and recs["t01-0004"]["measure"] == "염도")
         check("수정 칸 2개 기록", sum(1 for e in edits if e["field"] in ("value", "unit")) == 2)
         print(out.strip())
     print(f"{'실패 ' + str(len(fails)) if fails else '모두 통과'}")

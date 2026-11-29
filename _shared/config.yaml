@@ -1,5 +1,5 @@
 # 작업 폴더 설정. 비밀값(API 키, 이메일)은 secrets.local.yaml에 둔다.
 level: basic          # basic | advanced
 pack: food            # food (tech-ai는 Pro판)
-schema_version: v0.1
+schema_version: v0.2
 # 활성 주제는 각 주제 CLAUDE.md의 '상태: 활성'으로 정한다 (최대 3개). 여기에 따로 적지 않는다.

@@ -13,7 +13,7 @@ from openpyxl.formatting.rule import FormulaRule
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.worksheet.datavalidation import DataValidation
 
-SCHEMA_VERSION = "v0.1"
+SCHEMA_VERSION = "v0.2"
 
 # (field, 한글명, 설명, 필수, 예시)
 CORE = [
@@ -21,15 +21,18 @@ CORE = [
     ("kind", "구분", "문헌 / 실험", "필수", "문헌"),
     ("doi_or_exp_id", "DOI·실험 ID", "문헌은 DOI, 실험은 실험노트 ID", "필수", "10.1016/j.foodchem.2021.000000"),
     ("sample", "시료", "식품 매트릭스와 시료 설명", "필수", "배추김치"),
-    ("condition", "조건", "처리·저장 조건. '항목=값; 항목=값' 형식", "필수", "염도=2.5%; 저장온도=4°C; 저장일=15"),
+    ("condition", "조건", "'키=값; 키=값'. 키는 conditions 시트 권장 목록에서 (목록 밖이면 check가 통일 제안)", "필수", "염도=2.5%; 온도=4°C; 기간_일=15"),
     ("measure", "측정 항목", "glossary 시트의 표준 이름", "필수", "pH"),
-    ("value", "값", "숫자만. 평균±SD면 평균", "필수", "4.21"),
+    ("analyte", "성분", "측정 항목 안의 개별 성분 (analytes 시트). 없으면 비움", "선택", "젖산"),
+    ("value", "값", "숫자만. 평균±SD면 평균. 범위면 하한. 지수는 1.9E6. ND면 비움", "필수*", "4.21"),
+    ("value_max", "최댓값", "한 시료의 범위일 때 상한", "선택", "4.35"),
+    ("flag", "표시", "ND(검출 안 됨) / <LOD(검출한계 미만, value=한계값) / 비움", "선택", "ND"),
     ("sd", "표준편차", "있을 때만", "선택", "0.05"),
     ("unit", "단위", "units 시트의 표준 표기", "필수", "-"),
     ("method", "분석법", "측정·분석 방법", "선택", "pH meter"),
     ("source_file", "출처 파일", "sources/ 안의 파일명 또는 실험노트", "필수", "kim2021.pdf"),
     ("page", "쪽", "PDF 뷰어 쪽 번호(1부터). 표·그림은 괄호", "필수", "5 (Table 2)"),
-    ("quote", "원문 인용", "원문 그대로 30~200자. 표는 '행 | 열 | 값'", "필수", "Day 15 | pH | 4.21"),
+    ("quote", "원문 인용", "본문은 원문 그대로 30~200자. 표는 '묶음행 > 행 | 상위열 > 열 | 값' (길이 제한 없음)", "필수", "pH > Control | 0 h | 6.69 ± 0.04 c"),
     ("confidence", "확신도", "상 / 중 / 하", "필수", "상"),
     ("status", "검수 상태", "미검수 / 확인 / 수정됨", "필수", "미검수"),
     ("note", "메모", "범위, 단위 변환식, 특이사항", "선택", "범위 4.1~4.3"),
@@ -37,13 +40,13 @@ CORE = [
 
 # 분야 프리셋: (preset, measure 표준명, 권장 condition 항목, 기본 단위)
 PRESETS = [
-    ("발효", "pH", "발효온도; 발효일; 염도", "-"),
-    ("발효", "적정산도", "발효온도; 발효일", "% (as lactic acid)"),
-    ("발효", "젖산균 수", "발효온도; 발효일; 배지", "log CFU/g"),
-    ("발효", "유기산 함량", "발효일; 유기산 종류", "mg/100g"),
-    ("발효", "환원당", "발효일", "mg/g"),
-    ("미생물 안전", "총균수", "저장온도; 저장일; 배지", "log CFU/g"),
-    ("미생물 안전", "대장균군", "저장온도; 저장일", "log CFU/g"),
+    ("발효", "pH", "온도; 기간_일; 염도", "-"),
+    ("발효", "적정산도", "온도; 기간_일", "% (as lactic acid)"),
+    ("발효", "젖산균 수", "온도; 기간_일; 배지", "log CFU/g"),
+    ("발효", "유기산 함량", "온도; 기간_일 (성분은 analyte 열)", "mg/100g"),
+    ("발효", "환원당", "기간_일", "mg/g"),
+    ("미생물 안전", "총균수", "온도; 기간_일; 배지", "log CFU/g"),
+    ("미생물 안전", "대장균군", "온도; 기간_일", "log CFU/g"),
     ("미생물 안전", "병원성균 검출", "균주; 접종량", "검출/불검출"),
     ("화학분석", "수분 함량", "건조법", "%"),
     ("화학분석", "염도", "측정법", "%"),
@@ -51,10 +54,10 @@ PRESETS = [
     ("기능성", "총페놀 함량", "추출용매", "mg GAE/g"),
     ("기능성", "DPPH 라디칼 소거능", "시료 농도", "%"),
     ("기능성", "IC50", "분석 종류", "μg/mL"),
-    ("가공·저장", "과산화물가", "저장온도; 저장일; 포장", "meq/kg"),
-    ("가공·저장", "TBARS", "저장온도; 저장일; 포장", "mg MDA/kg"),
-    ("가공·저장", "수분활성도", "저장일", "-"),
-    ("가공·저장", "색도 L*", "저장일", "-"),
+    ("가공·저장", "과산화물가", "온도; 기간_일; 포장", "meq/kg"),
+    ("가공·저장", "TBARS", "온도; 기간_일; 포장", "mg MDA/kg"),
+    ("가공·저장", "수분활성도", "기간_일", "-"),
+    ("가공·저장", "색도 L*", "기간_일", "-"),
     ("가공·저장", "경도", "측정기기; 프로브", "N"),
     ("관능", "전반적 기호도", "척도; 패널 수", "점 (9점 척도)"),
     ("관능", "신맛 강도", "척도; 패널 수", "점"),
@@ -83,9 +86,16 @@ GLOSSARY = [
 # 단위: (표준 표기, 동의어)
 UNITS = [
     ("-", "무단위"),
-    ("%", "percent; g/100g"),
+    ("%", "percent (의미가 분명하지 않을 때만)"),
+    ("% (w/w)", "g/100g; g 100 g-1"),
+    ("% (as lactic acid)", "% lactic acid; 젖산 환산"),
     ("log CFU/g", "log cfu/g; Log CFU g-1"),
     ("log CFU/mL", "log cfu/ml"),
+    ("CFU/g", "cfu/g"),
+    ("CFU/mL", "cfu/ml"),
+    ("g/L", "g L-1"),
+    ("mg/L", "mg L-1; ppm (액상)"),
+    ("mg/kg", "mg kg-1; ppm (고형)"),
     ("mg/100g", "mg/100 g"),
     ("mg/g", ""),
     ("mg GAE/g", "mg gallic acid equivalent/g"),
@@ -95,6 +105,41 @@ UNITS = [
     ("N", "Newton"),
     ("°Brix", "Brix"),
     ("점", "score"),
+]
+
+# 조건 키 권장 목록 (P4: 강제하지 않음. 목록 밖 키는 check가 통일을 제안): (키, 뜻, 예)
+CONDITIONS = [
+    ("온도", "발효·저장 온도", "온도=4°C"),
+    ("기간_일", "발효·저장 기간 (일)", "기간_일=14"),
+    ("기간_주", "원문이 주 단위일 때 (환산하지 않음)", "기간_주=3"),
+    ("기간_시간", "원문이 시간 단위일 때", "기간_시간=24"),
+    ("염도", "처리로 준 염도 (측정값 아님)", "염도=2.5%"),
+    ("처리구", "논문의 처리구 이름. 여러 처리구 공통 값이면 '공통'", "처리구=CNC"),
+    ("스타터", "접종 균주", "스타터=Leu. mesenteroides"),
+    ("첨가물", "첨가 원료와 양", "첨가물=젓갈 5%"),
+    ("포장", "포장 방법", "포장=진공"),
+    ("배지", "균 계수 배지", "배지=MRS"),
+    ("균군", "계수한 균군", "균군=Leuconostoc"),
+    ("단계", "숙성 단계 이름", "단계=적숙기"),
+]
+
+# 성분 (analyte) 표준 이름: (측정 항목, 성분, 동의어)
+ANALYTES = [
+    ("유기산 함량", "젖산", "lactic acid; L-젖산; D-젖산은 그대로 표기"),
+    ("유기산 함량", "초산", "acetic acid; 아세트산"),
+    ("유기산 함량", "숙신산", "succinic acid; 호박산"),
+    ("유기산 함량", "구연산", "citric acid"),
+    ("유기산 함량", "사과산", "malic acid"),
+    ("유기산 함량", "푸마르산", "fumaric acid"),
+    ("유기산 함량", "옥살산", "oxalic acid"),
+    ("유기산 함량", "총 유기산", "total organic acids"),
+]
+
+# 변경 이력: (version, date, 변경 내용, 근거, 승인자)
+CHANGELOG = [
+    ("v0.1", "2026-11-28", "초안: 코어 16필드, 프리셋 6분야", "-", "-"),
+    ("v0.2", "2026-11-29", "코어에 analyte·value_max·flag 추가(P1~P3), 단위 7개 추가(P5), conditions·analytes 시트(P4 권장 목록), 표 인용 형식(P6), 반복값·본문표 우선·설정값 제외 규칙(P7~P9), 추출 전 주제 확인(P10)",
+     "docs/pilot-4b1.md 4-2절", "사람(채팅 승인 2026-11-29, P4는 권장 방식)"),
 ]
 
 # 논문목록 열 (collect.py와 같은 정의). 포함은 J열이어야 드롭다운이 맞는다.
@@ -131,6 +176,7 @@ def build_schema(path: Path):
         ["core: 모든 주제가 쓰는 코어 필드 (측정값 한 행에 하나)"],
         ["presets: 분야별 권장 측정 항목. setup 인터뷰에서 필요한 것만 켠다"],
         ["glossary / units: 측정 항목·단위 표준 이름과 동의어"],
+        ["conditions / analytes: 조건 키 권장 목록, 성분 표준 이름"],
         ["changelog: 버전 이력. 변경은 '제안 → 사람 승인' 후에만 반영"],
         ["직접 수정하지 말고, 주제 엑셀의 '제안' 시트로 변경을 요청한다"],
     ]:
@@ -139,7 +185,7 @@ def build_schema(path: Path):
 
     ws = wb.create_sheet("meta")
     header(ws, ["key", "value"], {"key": 18, "value": 40})
-    for row in [("schema_version", SCHEMA_VERSION), ("updated", date.today().isoformat()),
+    for row in [("schema_version", SCHEMA_VERSION), ("updated", CHANGELOG[-1][1]),
                 ("pack", "food"), ("format", "long (측정값 한 행)")]:
         ws.append(row)
 
@@ -165,10 +211,21 @@ def build_schema(path: Path):
     for r in UNITS:
         ws.append(r)
 
+    ws = wb.create_sheet("conditions")
+    header(ws, ["키", "뜻", "예"], {"키": 14, "뜻": 44, "예": 30})
+    for r in CONDITIONS:
+        ws.append(r)
+
+    ws = wb.create_sheet("analytes")
+    header(ws, ["측정 항목", "성분", "동의어"], {"측정 항목": 16, "성분": 14, "동의어": 44})
+    for r in ANALYTES:
+        ws.append(r)
+
     ws = wb.create_sheet("changelog")
     header(ws, ["version", "date", "변경 내용", "근거(lessons)", "승인자"],
            {"version": 10, "date": 12, "변경 내용": 50, "근거(lessons)": 30, "승인자": 12})
-    ws.append([SCHEMA_VERSION, date.today().isoformat(), "초안: 코어 16필드, 프리셋 6분야", "-", "-"])
+    for r in CHANGELOG:
+        ws.append(r)
     wb.save(path)
 
 
@@ -198,7 +255,7 @@ def build_topic(path: Path):
     dropdown(ws, "J", ["포함", "제외", "보류"])
 
     rec_cols = [c[0] for c in CORE] + ["check"]
-    widths = {"sample": 18, "condition": 30, "measure": 18, "method": 16, "source_file": 18,
+    widths = {"sample": 18, "condition": 30, "analyte": 12, "value_max": 10, "flag": 8, "measure": 18, "method": 16, "source_file": 18,
               "quote": 50, "note": 24, "doi_or_exp_id": 24, "check": 16}
     for name in ["추출값", "실험"]:
         ws = wb.create_sheet(name)
@@ -206,6 +263,7 @@ def build_topic(path: Path):
         letters = {c: ws.cell(row=1, column=i + 1).column_letter for i, c in enumerate(rec_cols)}
         dropdown(ws, letters["kind"], ["문헌", "실험"])
         dropdown(ws, letters["confidence"], ["상", "중", "하"])
+        dropdown(ws, letters["flag"], ["ND", "<LOD"])
         dropdown(ws, letters["status"], ["미검수", "확인", "수정됨"])
         last = letters["check"]
         rng = f"A2:{last}2000"

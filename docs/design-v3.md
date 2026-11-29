@@ -62,7 +62,10 @@ level            : 작업 폴더의 config 한 줄 (basic | advanced)
 | sample | 배추김치, 4°C 저장 | 시료·매트릭스 |
 | condition | 염도 2.5%, 15일차 | 처리·조건 |
 | measure | pH, 젖산균 수 | 측정 항목 (용어집으로 표준화) |
-| value | 4.2 | 숫자 |
+| analyte | 젖산 | 성분 (v0.2) |
+| value | 4.2 | 숫자. 범위면 하한, ND면 비움 |
+| value_max | 4.35 | 한 시료 범위의 상한 (v0.2) |
+| flag | ND, <LOD | 검출 안 됨 / 검출한계 미만 (v0.2) |
 | sd | 0.05 | 표준편차 (있을 때) |
 | unit | log CFU/g | 단위 표준화 |
 | method | 평판도말법 | 분석법 |
@@ -73,7 +76,7 @@ level            : 작업 폴더의 config 한 줄 (basic | advanced)
 | status | 미검수 / 확인 / 수정됨 | |
 | note | 범위 4.1~4.3 | 범위, 단위 변환식 |
 
-엑셀의 `추출값`·`실험` 시트에는 위 16개 필드 뒤에 `check` 열(인용 대조 결과, 자동)이 붙는다.
+스키마 v0.2 (2026-11-29, 파일럿 4b-1 반영, `docs/pilot-4b1.md` 4-2절). 엑셀의 `추출값`·`실험` 시트에는 위 19개 필드 뒤에 `check` 열(인용 대조 결과, 자동)이 붙는다.
 필드 정의는 `_shared/scripts/build_templates.py`가 원본이고, 여기서 `schema.xlsx`와 `template.xlsx`를 생성한다.
 
 분야 모듈(발효, 미생물 안전, 화학분석, 기능성, 가공·저장, 관능)은 처음부터 강제하지 않는다. **프리셋**으로 두고, 인터뷰에서 필요한 것만 켠다. 프리셋은 `measure` 용어집과 권장 `condition` 항목만 추가한다.

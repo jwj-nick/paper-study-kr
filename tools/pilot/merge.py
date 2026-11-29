@@ -2,7 +2,7 @@
 import csv, sys
 from pathlib import Path
 t = Path(sys.argv[1])
-F = "record_id,kind,doi_or_exp_id,sample,condition,measure,value,sd,unit,method,source_file,page,quote,confidence,status,note".split(",")
+F = "record_id,kind,doi_or_exp_id,sample,condition,measure,analyte,value,value_max,flag,sd,unit,method,source_file,page,quote,confidence,status,note".split(",")
 rows, mapping, n = [], [], 0
 for f in sorted((t/"records").glob("extract_PMC*.csv")):
     for r in csv.DictReader(f.open(encoding="utf-8-sig")):

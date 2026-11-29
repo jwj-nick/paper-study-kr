@@ -19,7 +19,7 @@ from pathlib import Path
 
 from openpyxl import load_workbook
 
-FIELDS = ("record_id,kind,doi_or_exp_id,sample,condition,measure,value,sd,unit,method,"
+FIELDS = ("record_id,kind,doi_or_exp_id,sample,condition,measure,analyte,value,value_max,flag,sd,unit,method,"
           "source_file,page,quote,confidence,status,note").split(",")
 SHEETS = {"문헌": "추출값", "실험": "실험"}
 EDIT_FIELDS = ["date", "by", "record_id", "field", "before", "after", "measure", "source_file"]
@@ -48,7 +48,7 @@ def write_csv(p: Path, rows: list[dict], fields: list[str], append=False):
         w.writerows(rows)
 
 
-NUMERIC = {"value", "sd"}
+NUMERIC = {"value", "value_max", "sd"}
 
 
 def cell_str(v) -> str:
@@ -94,6 +94,10 @@ def to_excel(topic: Path):
     for kind, sname in SHEETS.items():
         ws = wb[sname]
         head = [cell_str(c.value) for c in ws[1]]
+        for f in FIELDS:  # 예전 버전 엑셀이면 새 필드 열을 덧붙인다 (스키마 v0.2: analyte, value_max, flag)
+            if f not in head:
+                ws.cell(row=1, column=len(head) + 1, value=f)
+                head.append(f)
         if ws.max_row > 1:
             ws.delete_rows(2, ws.max_row - 1)
         for r in (r for r in recs if r.get("kind") == kind):

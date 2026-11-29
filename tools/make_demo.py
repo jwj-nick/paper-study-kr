@@ -60,28 +60,28 @@ PAPERS = {
     ],
 }
 
-FIELDS = ("record_id,kind,doi_or_exp_id,sample,condition,measure,value,sd,unit,method,"
+FIELDS = ("record_id,kind,doi_or_exp_id,sample,condition,measure,analyte,value,value_max,flag,sd,unit,method,"
           "source_file,page,quote,confidence,status,note").split(",")
 P1, P2 = "10.5555/demo.2019.001", "10.5555/demo.2022.002"
 F1, F2 = "demo_park2019.pdf", "demo_choi2022.pdf"
 RECORDS = [
     # (doi, sample, condition, measure, value, unit, method, file, page, quote, conf, note)
-    (P1, "배추김치", "염도=2.5%; 저장온도=4°C; 저장일=0", "pH", "5.85", "-", "pH meter", F1, "3 (Table 1)", "Day 0 | 4 C | 5.85", "상", "trial-1"),
-    (P1, "배추김치", "염도=2.5%; 저장온도=4°C; 저장일=7", "pH", "5.21", "-", "pH meter", F1, "3 (Table 1)", "Day 7 | 4 C | 5.12", "상", "trial-1"),  # 값 오타
-    (P1, "배추김치", "염도=2.5%; 저장온도=4°C; 저장일=14", "pH", "4.61", "-", "pH meter", F1, "3 (Table 1)", "Day 14 | 4 C | 4.61", "상", "trial-1"),
-    (P1, "배추김치", "염도=2.5%; 저장온도=10°C; 저장일=7", "pH", "4.38", "-", "pH meter", F1, "3 (Table 1)", "Day 7 | 10 C | 4.38", "상", "trial-1"),
-    (P1, "배추김치", "염도=2.5%; 저장온도=10°C; 저장일=14", "pH", "4.02", "-", "pH meter", F1, "3 (Table 1)", "Day 14 | 10 C | 4.02", "상", "trial-1"),
-    (P1, "배추김치", "염도=2.5%; 저장온도=4°C; 저장일=7", "젖산균 수", "6.45", "CFU/g", "MRS agar", F1, "3 (Table 1)", "Day 7 | 4 C | 6.45", "상", "trial-1"),  # 단위 오류
-    (P1, "배추김치", "염도=2.5%; 저장온도=4°C; 저장일=14", "젖산균 수", "7.92", "CFU/g", "MRS agar", F1, "3 (Table 1)", "Day 14 | 4 C | 7.92", "상", "trial-1"),  # 단위 오류
-    (P1, "배추김치", "염도=2.5%; 저장온도=10°C; 저장일=14", "적정산도", "0.92", "% (as lactic acid)", "", F1, "3", "At 10 C, titratable acidity reached 0.92% on day 14", "상", "trial-1"),  # 쪽 오류 (실제 4쪽)
-    (P1, "배추김치", "염도=2.5%; 저장온도=4°C; 저장일=14", "적정산도", "0.48", "% (as lactic acid)", "", F1, "4", "while at 4 C it was 0.48% on day 14", "중", "trial-1; 조건은 앞 문장에서 이어짐"),
-    (P2, "배추김치", "염도=2.0%; 저장온도=4°C; 저장일=14", "pH", "4.35", "-", "pH meter", F2, "3", "The pH of the 2.0% salinity kimchi decreased to 4.35 on day 14", "상", "trial-1"),
-    (P2, "배추김치", "염도=3.0%; 저장온도=4°C; 저장일=14", "pH", "4.78", "-", "pH meter", F2, "3", "the 3.0% salinity kimchi showed a pH of 4.78 on day 14", "상", "trial-1"),
-    (P2, "배추김치", "염도=2.0%; 저장온도=4°C; 저장일=28", "pH", "4.05", "-", "pH meter", F2, "3", "On day 28, the pH values were 4.05 and 4.29, respectively.", "중", "trial-1; 'respectively' 순서 해석"),
-    (P2, "배추김치", "염도=3.0%; 저장온도=4°C; 저장일=28", "pH", "4.29", "-", "pH meter", F2, "3", "On day 28, the pH values were 4.05 and 4.29, respectively.", "중", "trial-1; 'respectively' 순서 해석"),
+    (P1, "배추김치", "염도=2.5%; 온도=4°C; 기간_일=0", "pH", "5.85", "-", "pH meter", F1, "3 (Table 1)", "Day 0 | 4 C | 5.85", "상", "trial-1"),
+    (P1, "배추김치", "염도=2.5%; 온도=4°C; 기간_일=7", "pH", "5.21", "-", "pH meter", F1, "3 (Table 1)", "Day 7 | 4 C | 5.12", "상", "trial-1"),  # 값 오타
+    (P1, "배추김치", "염도=2.5%; 온도=4°C; 기간_일=14", "pH", "4.61", "-", "pH meter", F1, "3 (Table 1)", "Day 14 | 4 C | 4.61", "상", "trial-1"),
+    (P1, "배추김치", "염도=2.5%; 온도=10°C; 기간_일=7", "pH", "4.38", "-", "pH meter", F1, "3 (Table 1)", "Day 7 | 10 C | 4.38", "상", "trial-1"),
+    (P1, "배추김치", "염도=2.5%; 온도=10°C; 기간_일=14", "pH", "4.02", "-", "pH meter", F1, "3 (Table 1)", "Day 14 | 10 C | 4.02", "상", "trial-1"),
+    (P1, "배추김치", "염도=2.5%; 온도=4°C; 기간_일=7", "젖산균 수", "6.45", "CFU/g", "MRS agar", F1, "3 (Table 1)", "Day 7 | 4 C | 6.45", "상", "trial-1"),  # 단위 오류
+    (P1, "배추김치", "염도=2.5%; 온도=4°C; 기간_일=14", "젖산균 수", "7.92", "CFU/g", "MRS agar", F1, "3 (Table 1)", "Day 14 | 4 C | 7.92", "상", "trial-1"),  # 단위 오류
+    (P1, "배추김치", "염도=2.5%; 온도=10°C; 기간_일=14", "적정산도", "0.92", "% (as lactic acid)", "", F1, "3", "At 10 C, titratable acidity reached 0.92% on day 14", "상", "trial-1"),  # 쪽 오류 (실제 4쪽)
+    (P1, "배추김치", "염도=2.5%; 온도=4°C; 기간_일=14", "적정산도", "0.48", "% (as lactic acid)", "", F1, "4", "while at 4 C it was 0.48% on day 14", "중", "trial-1; 조건은 앞 문장에서 이어짐"),
+    (P2, "배추김치", "염도=2.0%; 온도=4°C; 기간_일=14", "pH", "4.35", "-", "pH meter", F2, "3", "The pH of the 2.0% salinity kimchi decreased to 4.35 on day 14", "상", "trial-1"),
+    (P2, "배추김치", "염도=3.0%; 온도=4°C; 기간_일=14", "pH", "4.78", "-", "pH meter", F2, "3", "the 3.0% salinity kimchi showed a pH of 4.78 on day 14", "상", "trial-1"),
+    (P2, "배추김치", "염도=2.0%; 온도=4°C; 기간_일=28", "pH", "4.05", "-", "pH meter", F2, "3", "On day 28, the pH values were 4.05 and 4.29, respectively.", "중", "trial-1; 'respectively' 순서 해석"),
+    (P2, "배추김치", "염도=3.0%; 온도=4°C; 기간_일=28", "pH", "4.29", "-", "pH meter", F2, "3", "On day 28, the pH values were 4.05 and 4.29, respectively.", "중", "trial-1; 'respectively' 순서 해석"),
 ]
 LAB = [  # 본인 실험값 예시 (가상)
-    ("EXP-2026-01", "배추김치(자체 제조)", "염도=2.5%; 저장온도=4°C; 저장일=14", "pH", "4.55", "0.04", "-", "pH meter", "실험노트_2026-01.xlsx", "", "", "상", "예제 실험값"),
+    ("EXP-2026-01", "배추김치(자체 제조)", "염도=2.5%; 온도=4°C; 기간_일=14", "pH", "4.55", "0.04", "-", "pH meter", "실험노트_2026-01.xlsx", "", "", "상", "예제 실험값"),
 ]
 
 T01_MD = """# 주제: 김치 발효·숙성
@@ -101,7 +101,7 @@ T01_MD = """# 주제: 김치 발효·숙성
 - 주제 전용 측정 항목: []
 - 동의어 (국문↔영문): 숙성=ripening, 젖산균=LAB
 - 신뢰 기준 (저널, 연도, 시료 수): 동료 심사 논문
-- 사용 스키마 버전: v0.1
+- 사용 스키마 버전: v0.2
 
 ## 파일
 - `sources/` 원본 (읽기 전용) · `inbox/` 사용자가 넣은 PDF
@@ -131,7 +131,7 @@ T02_MD = """# 주제: 식품 저장성·포장
 - 주제 전용 측정 항목: []
 - 동의어 (국문↔영문): 가스치환포장=MAP
 - 신뢰 기준 (저널, 연도, 시료 수): 동료 심사 논문
-- 사용 스키마 버전: v0.1
+- 사용 스키마 버전: v0.2
 """
 
 
@@ -170,12 +170,16 @@ def main():
     rows = []
     for i, r in enumerate(RECORDS, 1):
         doi, sample, cond, meas, val, unit, method, f, page, quote, conf, note = r
-        rows.append(dict(zip(FIELDS, [f"t01-{i:04d}", "문헌", doi, sample, cond, meas, val, "", unit, method,
-                                      f, page, quote, conf, "미검수", note])))
+        rows.append(dict.fromkeys(FIELDS, "") | dict(
+            record_id=f"t01-{i:04d}", kind="문헌", doi_or_exp_id=doi, sample=sample, condition=cond, measure=meas,
+            value=val, unit=unit, method=method, source_file=f, page=page, quote=quote, confidence=conf,
+            status="미검수", note=note))
     for j, r in enumerate(LAB, len(RECORDS) + 1):
         exp, sample, cond, meas, val, sd, unit, method, f, page, quote, conf, note = r
-        rows.append(dict(zip(FIELDS, [f"t01-{j:04d}", "실험", exp, sample, cond, meas, val, sd, unit, method,
-                                      f, page, quote, conf, "미검수", note])))
+        rows.append(dict.fromkeys(FIELDS, "") | dict(
+            record_id=f"t01-{j:04d}", kind="실험", doi_or_exp_id=exp, sample=sample, condition=cond, measure=meas,
+            value=val, sd=sd, unit=unit, method=method, source_file=f, page=page, quote=quote, confidence=conf,
+            status="미검수", note=note))
     with (t / "records/records.csv").open("w", encoding="utf-8-sig", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=FIELDS)
         w.writeheader()

@@ -6,7 +6,7 @@
   1. quote가 source_file의 page에 있는가 (정확 일치 → 유사 일치 순)
   2. 그 쪽에 없으면 다른 쪽에 있는가 (쪽 번호 오류 탐지)
   3. quote 속 숫자가 모두 원문 쪽에 있는가 (유사 일치로 숫자가 바뀐 인용 차단)
-  4. value가 quote 안에 있는가
+  4. value(와 value_max)가 quote 안에 있는가. flag=ND면 값이 비어 있고 인용에 ND 표시가 있는가
 
 원본과 records.csv는 수정하지 않는다. 결과는 records/check_report.csv에 쓴다.
 표준 라이브러리 + pypdf만 쓴다 (pdfplumber가 있으면 텍스트가 빈 쪽에 보조로 쓴다).
@@ -166,8 +166,17 @@ def check_row(row: dict, sources: Path) -> tuple[str, str]:
     missing = numbers_missing(quote, pages[page - 1])
     if missing:
         return "불일치: 인용 속 숫자가 원문에 없음", ", ".join(missing)
-    if not value_in_quote(row.get("value", ""), quote):
+    flag = (row.get("flag") or "").strip().upper()
+    if flag == "ND":
+        if (row.get("value") or "").strip():
+            return "불일치: ND인데 값이 있음", f"value={row.get('value')}"
+        if not re.search(r"\bnd\b|not detected|검출되지|불검출", norm(quote)):
+            return "불일치: 인용에 ND 표시 없음", ""
+    elif not value_in_quote(row.get("value", ""), quote):
         return "불일치: 값이 인용에 없음", f"value={row.get('value')}"
+    vmax = (row.get("value_max") or "").strip()
+    if vmax and not value_in_quote(vmax, quote):
+        return "불일치: 최댓값이 인용에 없음", f"value_max={vmax}"
     return ("일치" if score >= 0.999 else "일치(유사)"), f"유사도 {score:.2f}"
 
 
